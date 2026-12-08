@@ -7,7 +7,7 @@
     <title>2027 맞춤형 종합검진 | 래피젠헬스케어</title>
     <meta
       name="description"
-      content="2027년 래피젠헬스케어 개인종합검진 클래식·프리미엄·프레스티지·예비부부(민트)·로얄과 특화정밀검진 소화기정밀A·소화기정밀B·심혈관계정밀·뇌혈관정밀 안내. 기간 한정 할인은 2027년 2월 27일까지 검진 시 적용됩니다."
+      content="2027 종합검진 프로그램을 준비 중입니다. 래피젠헬스케어."
     />
     <link rel="icon" type="image/png" href="img/favicon.png" />
     <link rel="apple-touch-icon" href="img/favicon.png" />
@@ -1031,7 +1031,8 @@
         padding: clamp(34px, 5vw, 66px);
         background: transparent;
       }
-      .booking-intro h2 {
+      .booking-intro h2,
+      .program-preopen-notice .section-title {
         margin: 0;
         font-size: clamp(36px, 4vw, 54px);
         line-height: 1.15;
@@ -2896,11 +2897,50 @@
         white-space: nowrap;
       }
       .compare-tab-bubble.mri-equipment-bubble::after { border-top-color: var(--theme-color); }
+
+      /* Keep the prepared program content unavailable until the page opens. */
+      .program-preopen {
+        position: relative;
+        isolation: isolate;
+        padding-top: 64px;
+      }
+      .program-preopen::after {
+        position: absolute;
+        z-index: 1;
+        inset: 0;
+        background: rgba(255, 255, 255, 0.3);
+        content: "";
+      }
+      .program-preopen-notice {
+        position: sticky;
+        z-index: 2;
+        top: 50vh;
+        top: 50svh;
+        display: grid;
+        height: 0;
+        place-items: center;
+        pointer-events: none;
+      }
+      .program-preopen-notice .section-title {
+        max-width: calc(100% - 40px);
+        text-align: center;
+        transform: translateY(-50%);
+      }
+      .program-preopen-content,
+      [data-preopen-blur] {
+        filter: blur(24px);
+        opacity: 0.55;
+        clip-path: inset(0);
+        pointer-events: none;
+        user-select: none;
+        -webkit-user-select: none;
+      }
+      [data-preopen-hidden] { display: none !important; }
     </style>
     <link rel="stylesheet" href="sections/site-header.css?v=20261124" />
     <script src="sections/site-header.js?v=20261124" defer></script>
   </head>
-  <body data-page-name="program_2027.html">
+  <body data-page-name="program_2027.html" data-program-status="preparing">
     <header class="site-header shared-header" id="site-header">
       <div class="shell header-inner">
         <a class="logo" href="index.html" aria-label="래피젠헬스케어 처음으로">
@@ -2912,9 +2952,9 @@
           <a aria-current="page" href="program_2027.html">종합검진</a>
           <a href="ambulatorycare.html">외래진료</a>
           <a href="caution.html">검진주의사항</a>
-          <a href="#interior">장비시설</a>
-          <a href="#location">오시는 길</a>
-          <a class="button header-cta" href="#booking">예약신청</a>
+          <a href="#program-preopen">장비시설</a>
+          <a href="#program-preopen">오시는 길</a>
+          <a class="button header-cta" href="#program-preopen">예약신청</a>
         </nav>
         <button class="menu-button" id="menu-button" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="메뉴 열기">
           <span></span><span></span><span></span>
@@ -2937,10 +2977,10 @@
             </h1>
             <p class="hero-lead">증상과 연령, 가족력에 맞게 구성했습니다.</p>
             <div class="hero-actions">
-              <a class="button brand" href="#packages"
+              <a class="button brand" href="#program-preopen"
                 >검진 패키지 보기</a
               >
-              <a class="button light" href="#booking">예약 신청하기</a>
+              <a class="button light" href="#program-preopen">예약 신청하기</a>
             </div>
           </div>
         </div>
@@ -2949,6 +2989,11 @@
           <div><small>월화목금</small><strong>07:00 – 16:00</strong></br><small>수,토요일</small><strong>07:00 – 12:00</strong></div>
         </aside>
       </section>
+      <section class="program-preopen" id="program-preopen" aria-labelledby="preopen-title">
+        <div class="program-preopen-notice" role="status">
+          <h2 class="section-title" id="preopen-title">준비중입니다.</h2>
+        </div>
+        <div class="program-preopen-content" inert aria-hidden="true">
       <section class="october-event" id="discount-period" aria-labelledby="discount-period-title">
         <div class="shell october-event-layout">
           <div>
@@ -3966,8 +4011,10 @@
           </div>
         </div>
       </section>
+        </div>
+      </section>
     </main>
-    <footer class="site-footer">
+    <footer class="site-footer" data-preopen-blur inert aria-hidden="true">
       <div class="shell footer-inner">
         <div>
           <div class="footer-brand">재단법인 한국산업의학연구소 래피젠헬스케어의원</div>
@@ -3989,7 +4036,7 @@
         </div>
       </div>
     </footer>
-    <a class="mobile-book" href="#booking">예약 신청하기</a>
+    <a class="mobile-book" href="#booking" data-preopen-hidden inert aria-hidden="true">예약 신청하기</a>
     <dialog id="privacy-dialog" aria-labelledby="privacy-title">
       <h2 id="privacy-title">개인정보 수집 및 이용</h2>
       <p>
@@ -4164,6 +4211,7 @@
         let reservationSubmittedAt = 0;
         form.addEventListener("submit", async (event) => {
           event.preventDefault();
+          if (document.body.dataset.programStatus === "preparing") return;
           if (reservationPending) return;
           if (Date.now() - reservationSubmittedAt < 60000) {
             message.textContent = "이미 접수되었습니다. 담당자가 순차적으로 연락드리겠습니다.";

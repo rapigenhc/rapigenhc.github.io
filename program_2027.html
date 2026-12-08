@@ -2882,9 +2882,11 @@
         color: #fff;
       }
       .mri-equipment-option { position: relative; }
-      .compare-choice-list .mri-equipment-option { padding-top: 58px; }
-      .compare-choice-list .mri-equipment-option::before { top: 58px; }
-      .detail-exam-table .mri-equipment-option { padding-top: 72px; }
+      .compare-choice-list .mri-equipment-option,
+      .compare-included-list .mri-equipment-option { padding-top: 58px; }
+      .compare-choice-list .mri-equipment-option::before,
+      .compare-included-list .mri-equipment-option::before { top: 58px; }
+      .detail-exam-table .mri-equipment-option { padding-top: 58px; }
       .compare-tab-bubble.mri-equipment-bubble {
         top: 6px;
         bottom: auto;
@@ -3103,102 +3105,21 @@
               <p class="compare-period">할인 적용 기준 <strong>2027년 2월 27일까지 검진 시</strong></p>
               <p class="compare-scroll-hint" id="compare-scroll-hint-personal">표를 좌우로 밀어 패키지별 검사 구성을 비교해 보세요.</p>
               <div class="comparison-scroll" tabindex="0" role="region" aria-label="개인종합검진 패키지 비교표" aria-describedby="compare-scroll-hint-personal">
-                <table class="comparison-table">
-                  <caption class="sr-only">개인종합검진 패키지별 가격, 기본포함검사 및 선택검사 비교</caption>
-                  <thead><tr><th scope="col" class="compare-label">검진 프로그램</th>
-                    <th scope="col" class="compare-package-heading theme-red" data-package="classic"><span>클래식</span></th>
-<th scope="col" class="compare-package-heading theme-blue" data-package="premium"><span>프리미엄</span></th>
-<th scope="col" class="compare-package-heading theme-purple" data-package="prestige"><span>프레스티지</span></th>
-                  </tr></thead>
-                  <tbody>
+                <table class="comparison-table"><caption class="sr-only">개인종합검진 패키지별 가격, 기본포함검사 및 선택검사 비교</caption><thead><tr><th scope="col" class="compare-label">검진 프로그램</th><th scope="col" class="compare-package-heading theme-red" data-package="classic"><span>클래식</span></th><th scope="col" class="compare-package-heading theme-blue" data-package="premium"><span>프리미엄</span></th><th scope="col" class="compare-package-heading theme-purple" data-package="prestige"><span>프레스티지</span></th></tr></thead><tbody>
                     <tr><th scope="row" class="compare-label">패키지 특징</th><td class="theme-red " data-package="classic"><p class="compare-description">꼭 필요한 검사를 중심으로 실속 있는 종합검진을 원하시는 분을 위한 패키지</p></td><td class="theme-blue " data-package="premium"><p class="compare-description">초음파와 다양한 선택검사로 폭넓은 검진을 원하시는 분을 위한 패키지</p></td><td class="theme-purple " data-package="prestige"><p class="compare-description">MRI와 항산화/산화 스트레스 검사를 포함한 정밀검진을 원하시는 분을 위한 패키지</p></td></tr>
                     <tr><th scope="row" class="compare-label">정가</th><td class="theme-red compare-regular" data-package="classic"><del>270,000원</del></td><td class="theme-blue compare-regular" data-package="premium"><del>770,000원</del></td><td class="theme-purple compare-regular" data-package="prestige"><del>1,570,000원</del></td></tr>
                     <tr><th scope="row" class="compare-label">할인율</th><td class="theme-red " data-package="classic"><span class="compare-discount">25%</span></td><td class="theme-blue " data-package="premium"><span class="compare-discount">35%</span></td><td class="theme-purple " data-package="prestige"><span class="compare-discount">49%</span></td></tr>
                     <tr class="compare-sale-row"><th scope="row" class="compare-label">할인가</th><td class="theme-red " data-package="classic"><strong class="compare-sale">200,000<span>원</span></strong></td><td class="theme-blue " data-package="premium"><strong class="compare-sale">500,000<span>원</span></strong></td><td class="theme-purple " data-package="prestige"><strong class="compare-sale">800,000<span>원</span></strong></td></tr>
-                    <tr class="compare-basic-row" data-basic-comparison="personal"><th scope="rowgroup" class="compare-label" rowspan="6">기본포함검사</th><td class="theme-red compare-basic-cell" data-package="classic" rowspan="6"><ul class="compare-included-list"><li data-included-exam="기초검사"><span>기초검사</span></li><li data-included-exam="혈액검사"><span>혈액검사</span></li><li data-included-exam="소변검사"><span>소변검사</span></li><li data-included-exam="심전도검사"><span>심전도검사</span><span data-exam-description="ecg"></span></li><li data-included-exam="흉부 X선검사"><span>흉부 X선검사</span><span data-national-xray-note></span></li><li data-included-exam="상복부 초음파"><span>상복부 초음파</span><span data-exam-description="upper"></span></li><li data-included-exam="국가검진 대상자"><span>국가검진 대상자</span><span data-national-exam-contents></span></li></ul><p class="exam-caution">※ 클래식은 안압·안저검사가 포함되지 않습니다.</p></td><td class="theme-blue compare-basic-cell" data-package="premium"><ul class="compare-included-list"><li data-included-exam="기초검사"><span>기초검사</span></li><li data-included-exam="혈액검사"><span>혈액검사</span></li><li data-included-exam="소변검사"><span>소변검사</span></li><li data-included-exam="심전도검사"><span>심전도검사</span><span data-exam-description="ecg"></span></li><li data-included-exam="흉부 X선검사"><span>흉부 X선검사</span><span data-national-xray-note></span></li><li data-included-exam="상복부 초음파"><span>상복부 초음파</span><span data-exam-description="upper"></span></li><li data-included-exam="국가검진 대상자"><span>국가검진 대상자</span><span data-national-exam-contents></span></li></ul></td><td class="theme-purple compare-basic-cell" data-package="prestige"><ul class="compare-included-list"><li data-included-exam="기초검사"><span>기초검사</span></li><li data-included-exam="혈액검사"><span>혈액검사</span></li><li data-included-exam="소변검사"><span>소변검사</span></li><li data-included-exam="심전도검사"><span>심전도검사</span><span data-exam-description="ecg"></span></li><li data-included-exam="흉부 X선검사"><span>흉부 X선검사</span><span data-national-xray-note></span></li><li data-included-exam="상복부 초음파"><span>상복부 초음파</span><span data-exam-description="upper"></span></li><li data-included-exam="국가검진 대상자"><span>국가검진 대상자</span><span data-national-exam-contents></span></li></ul></td></tr>
+                    <tr class="compare-basic-row" data-basic-comparison="personal"><th scope="rowgroup" class="compare-label" rowspan="7">기본포함검사</th><td class="theme-red compare-basic-cell" data-package="classic" rowspan="7"><ul class="compare-included-list"><li data-included-exam="기초검사"><span>기초검사</span></li><li data-included-exam="혈액검사"><span>혈액검사</span></li><li data-included-exam="소변검사"><span>소변검사</span></li><li data-included-exam="심전도검사"><span>심전도검사</span><span data-exam-description="ecg"></span></li><li data-included-exam="흉부 X선검사"><span>흉부 X선검사</span><span data-national-xray-note></span></li><li data-included-exam="상복부 초음파"><span>상복부 초음파</span><span data-exam-description="upper"></span></li><li data-included-exam="국가검진 대상자"><span>국가검진 대상자</span><span data-national-exam-contents></span></li></ul><p class="exam-caution">※ 클래식은 안압·안저검사가 포함되지 않습니다.</p></td><td class="theme-blue compare-basic-cell" data-package="premium"><ul class="compare-included-list"><li data-included-exam="기초검사"><span>기초검사</span></li><li data-included-exam="혈액검사"><span>혈액검사</span></li><li data-included-exam="소변검사"><span>소변검사</span></li><li data-included-exam="심전도검사"><span>심전도검사</span><span data-exam-description="ecg"></span></li><li data-included-exam="흉부 X선검사"><span>흉부 X선검사</span><span data-national-xray-note></span></li><li data-included-exam="상복부 초음파"><span>상복부 초음파</span><span data-exam-description="upper"></span></li><li data-included-exam="국가검진 대상자"><span>국가검진 대상자</span><span data-national-exam-contents></span></li></ul></td><td class="theme-purple compare-basic-cell" data-package="prestige"><ul class="compare-included-list"><li data-included-exam="기초검사"><span>기초검사</span></li><li data-included-exam="혈액검사"><span>혈액검사</span></li><li data-included-exam="소변검사"><span>소변검사</span></li><li data-included-exam="심전도검사"><span>심전도검사</span><span data-exam-description="ecg"></span></li><li data-included-exam="흉부 X선검사"><span>흉부 X선검사</span><span data-national-xray-note></span></li><li data-included-exam="상복부 초음파"><span>상복부 초음파</span><span data-exam-description="upper"></span></li><li data-included-exam="국가검진 대상자"><span>국가검진 대상자</span><span data-national-exam-contents></span></li></ul></td></tr>
                     <tr class="compare-added-row"><td class="theme-blue compare-added-cell" data-package="premium"><span class="compare-added-exam" data-included-exam="안압·안저검사">안압·안저검사</span><span data-exam-description="eye"></span></td><td class="theme-purple compare-added-cell" data-package="prestige"><span class="compare-added-exam" data-included-exam="안압·안저검사">안압·안저검사</span><span data-exam-description="eye"></span></td></tr>
                     <tr class="compare-added-row"><td class="theme-blue compare-added-cell" data-package="premium"><span class="compare-added-exam" data-included-exam="갑상선 초음파">갑상선 초음파</span></td><td class="theme-purple compare-added-cell" data-package="prestige"><span class="compare-added-exam" data-included-exam="갑상선 초음파">갑상선 초음파</span></td></tr>
-                    <tr class="compare-added-row"><td class="theme-blue compare-added-cell" data-package="premium"><span class="compare-added-exam" data-included-exam="전립선 초음파 (남)">전립선 초음파 (남)</span></td><td class="theme-purple compare-added-cell" data-package="prestige"><span class="compare-added-exam" data-included-exam="전립선 초음파 (남)">전립선 초음파 (남)</span></td></tr>
-                    <tr class="compare-added-row"><td class="theme-blue compare-added-cell" data-package="premium"><span class="compare-added-exam" data-included-exam="자궁 초음파 (여)">자궁 초음파 (여)</span></td><td class="theme-purple compare-added-cell" data-package="prestige"><span class="compare-added-exam" data-included-exam="자궁 초음파 (여)">자궁 초음파 (여)</span></td></tr>
+                    <tr class="compare-added-row"><td class="theme-blue compare-added-cell" data-package="premium"><span class="compare-added-exam" data-included-exam="하복부 초음파 (남 : 전립선, 여 : 자궁・난소・방광)">하복부 초음파 (남 : 전립선, 여 : 자궁・난소・방광)</span></td><td class="theme-purple compare-added-cell" data-package="prestige"><span class="compare-added-exam" data-included-exam="하복부 초음파 (남 : 전립선, 여 : 자궁・난소・방광)">하복부 초음파 (남 : 전립선, 여 : 자궁・난소・방광)</span></td></tr>
+                    <tr class="compare-added-row"><td class="theme-blue compare-added-cell" data-package="premium"><span class="compare-added-exam" data-included-exam="유방초음파+유방X선촬영(여)">유방초음파+유방X선촬영(여)</span></td><td class="theme-purple compare-added-cell" data-package="prestige"><span class="compare-added-exam" data-included-exam="유방초음파+유방X선촬영(여)">유방초음파+유방X선촬영(여)</span></td></tr>
+                    <tr class="compare-added-row"><td class="theme-blue compare-added-cell" data-package="premium"><span class="compare-added-exam" data-included-exam="경동맥초음파(남)">경동맥초음파(남)</span></td><td class="theme-purple compare-added-cell" data-package="prestige"><span class="compare-added-exam" data-included-exam="경동맥초음파(남)">경동맥초음파(남)</span></td></tr>
                     <tr class="compare-added-row"><td class="theme-blue compare-no-addition" data-package="premium"><span aria-label="포함되지 않음">—</span></td><td class="theme-purple compare-added-cell" data-package="prestige"><span class="compare-added-exam" data-included-exam="항산화/산화 스트레스">항산화/산화 스트레스</span></td></tr>
-                    <tr><th scope="row" class="compare-label">선택검사</th><td class="theme-red" data-package="classic">                    <fieldset class="selection-fieldset compare-choice-group">
-                      <legend class="selection-legend">선택 1가지</legend>
-
-                      <ul class="compare-choice-list">
-                        <li class="endoscopy-option">위내시경(일반)</li>
-                        <li class="endoscopy-option">위내시경(수면)</li>
-                        <li>갑상선 초음파</li>
-                      </ul>
-                    </fieldset></td><td class="theme-blue" data-package="premium">                    <fieldset class="selection-fieldset compare-choice-group">
-                      <legend class="selection-legend">선택 1가지</legend>
-
-                      <ul class="compare-choice-list">
-                        <li>가스트로패널 (혈액검사)</li>
-                        <li class="endoscopy-option">위내시경(일반)</li>
-                        <li class="endoscopy-option">위내시경(수면)</li>
-                      </ul>
-                    </fieldset>
-                    <div class="compare-group-plus" aria-hidden="true">+</div>
-                    <fieldset class="selection-fieldset compare-choice-group">
-                      <legend class="selection-legend">선택 3가지</legend>
-                      <p class="exam-caution">※ CT는 최대 2부위까지 선택 가능합니다.</p>
-                      <ul class="compare-choice-list">
-                        <li class="endoscopy-option">대장내시경(일반)</li>
-                        <li class="endoscopy-option">대장내시경(수면)</li>
-                        <li>장내미생물검사</li>
-                        <li>심장 초음파</li>
-                        <li>경동맥 초음파</li>
-                        <li>유방 초음파 (여)</li>
-                        <li>NK 세포활성도 검사</li>
-                        <li>심장칼슘스코어링 CT</li>
-                        <li>저선량 흉부(폐) CT</li>
-                        <li>뇌 CT</li>
-                        <li>경추 CT</li>
-                        <li>요추 CT</li>
-                      </ul>
-                    </fieldset></td><td class="theme-purple" data-package="prestige">                    <fieldset class="selection-fieldset compare-choice-group">
-                      <legend class="selection-legend">선택 1가지</legend>
-
-                      <ul class="compare-choice-list">
-                        <li>가스트로패널 (혈액검사)</li>
-                        <li class="endoscopy-option">위내시경(일반)</li>
-                        <li class="endoscopy-option">위내시경(수면)</li>
-                      </ul>
-                    </fieldset>
-                    <div class="compare-group-plus" aria-hidden="true">+</div>
-                    <fieldset class="selection-fieldset compare-choice-group">
-                      <legend class="selection-legend">선택 4가지</legend>
-                      <p class="exam-caution">※ CT는 최대 2부위까지 선택 가능합니다.</p>
-                      <ul class="compare-choice-list">
-                        <li class="endoscopy-option">대장내시경(일반)</li>
-                        <li class="endoscopy-option">대장내시경(수면)</li>
-                        <li>장내미생물검사</li>
-                        <li>심장 초음파</li>
-                        <li>경동맥 초음파</li>
-                        <li>유방 초음파 (여)</li>
-                        <li>NK 세포활성도 검사</li>
-                        <li>심장칼슘스코어링 CT</li>
-                        <li>저선량 흉부(폐) CT</li>
-                        <li>뇌 CT</li>
-                        <li>경추 CT</li>
-                        <li>요추 CT</li>
-                      </ul>
-                    </fieldset>
-                    <div class="compare-group-plus" aria-hidden="true">+</div>
-                    <fieldset class="selection-fieldset compare-choice-group">
-                      <legend class="selection-legend">선택 1가지</legend>
-
-                      <ul class="compare-choice-list">
-                        <li>뇌 MRI (뇌조직) (Full 스캔)</li>
-                        <li>뇌 MRA (뇌혈관)</li>
-                        <li>췌장 MRI</li>
-                        <li>요추 MRI (Full 스캔)</li>
-                        <li>경추 MRI (Full 스캔)</li>
-                      </ul>
-                    </fieldset></td></tr>
+                    <tr><th scope="row" class="compare-label">선택검사</th><td class="theme-red " data-package="classic"><fieldset class="selection-fieldset compare-choice-group"><legend class="selection-legend">선택 1가지</legend><ul class="compare-choice-list"><li class="endoscopy-option">위내시경(일반)</li><li class="endoscopy-option">위내시경(수면)</li><li>갑상선 초음파</li></ul></fieldset></td><td class="theme-blue " data-package="premium"><fieldset class="selection-fieldset compare-choice-group"><legend class="selection-legend">선택 1가지</legend><ul class="compare-choice-list"><li>가스트로패널(혈액검사)</li><li class="endoscopy-option">위내시경(일반)</li><li class="endoscopy-option">위내시경(수면)</li></ul></fieldset><div class="compare-group-plus" aria-hidden="true">+</div><fieldset class="selection-fieldset compare-choice-group"><legend class="selection-legend">선택 3가지</legend><p class="exam-caution">※ CT는 최대 2부위까지 선택 가능합니다.</p><ul class="compare-choice-list"><li class="endoscopy-option">대장내시경(일반)</li><li class="endoscopy-option">대장내시경(수면)</li><li>장내미생물검사</li><li>심장 초음파</li><li>NK 세포활성도 검사</li><li>심장칼슘스코어링 CT</li><li>저선량 흉부(폐) CT</li><li>뇌 CT</li><li>경추 CT</li><li>요추 CT</li></ul></fieldset></td><td class="theme-purple " data-package="prestige"><fieldset class="selection-fieldset compare-choice-group"><legend class="selection-legend">선택 1가지</legend><ul class="compare-choice-list"><li>가스트로패널(혈액검사)</li><li class="endoscopy-option">위내시경(일반)</li><li class="endoscopy-option">위내시경(수면)</li></ul></fieldset><div class="compare-group-plus" aria-hidden="true">+</div><fieldset class="selection-fieldset compare-choice-group"><legend class="selection-legend">선택 4가지</legend><p class="exam-caution">※ CT는 최대 2부위까지 선택 가능합니다.</p><ul class="compare-choice-list"><li class="endoscopy-option">대장내시경(일반)</li><li class="endoscopy-option">대장내시경(수면)</li><li>장내미생물검사</li><li>심장 초음파</li><li>NK 세포활성도 검사</li><li>심장칼슘스코어링 CT</li><li>저선량 흉부(폐) CT</li><li>뇌 CT</li><li>경추 CT</li><li>요추 CT</li></ul></fieldset><div class="compare-group-plus" aria-hidden="true">+</div><fieldset class="selection-fieldset compare-choice-group"><legend class="selection-legend">선택 1가지</legend><ul class="compare-choice-list"><li>뇌 MRI (뇌조직) (Full 스캔)</li><li>뇌 MRA (뇌혈관)</li><li>췌장 MRI</li><li>요추 MRI (Full 스캔)</li><li>경추 MRI (Full 스캔)</li></ul></fieldset></td></tr>
                     <tr><th scope="row" class="compare-label">상담 예약</th><td class="theme-red " data-package="classic"><input type="radio" class="pkg-radio" name="package" value="2027 클래식" data-compare-package="classic" hidden checked><a class="button compare-book" href="#booking" data-book-package="classic">클래식 상담 신청</a></td><td class="theme-blue " data-package="premium"><input type="radio" class="pkg-radio" name="package" value="2027 프리미엄" data-compare-package="premium" hidden><a class="button compare-book" href="#booking" data-book-package="premium">프리미엄 상담 신청</a></td><td class="theme-purple " data-package="prestige"><input type="radio" class="pkg-radio" name="package" value="2027 프레스티지" data-compare-package="prestige" hidden><a class="button compare-book" href="#booking" data-book-package="prestige">프레스티지 상담 신청</a></td></tr>
-                  </tbody>
-                </table>
+                  </tbody></table>
               </div>
 
               <article class="package-detail theme-red" id="package-detail-classic" data-package-detail="classic" aria-labelledby="detail-title-classic" hidden>
@@ -3275,7 +3196,7 @@
                       <colgroup><col class="detail-label-column"><col class="detail-name-column"><col></colgroup>
                       <thead class="detail-exam-head"><tr><th scope="col">구분</th><th scope="col">검사명</th><th scope="col">검사항목</th></tr></thead>
                     <tbody class="detail-basic-exams">
-                      <tr><th class="detail-group-heading" scope="rowgroup" rowspan="11">기본포함<wbr>검사</th><th class="detail-exam-name" scope="row" data-exam-name="기초검사">기초검사</th><td class="detail-exam-content"><p class="exam-content-text">신체계측 및 체성분분석, 혈압, 맥박, 시력, 청력, 문진</p></td></tr>
+                      <tr><th class="detail-group-heading" scope="rowgroup" rowspan="12">기본포함<wbr>검사</th><th class="detail-exam-name" scope="row" data-exam-name="기초검사">기초검사</th><td class="detail-exam-content"><p class="exam-content-text">신체계측 및 체성분분석, 혈압, 맥박, 시력, 청력, 문진</p></td></tr>
                       <tr><th class="detail-exam-name" scope="row" data-exam-name="혈액검사">혈액검사</th><td class="detail-exam-content"><ul class="exam-content-list exam-content-list--blood"><li>종양표지자(간암, 대장암, 췌장암, 난소암 또는 전립선암)</li><li>갑상선 기능검사</li><li>간기능 및 간염검사</li><li>신장 기능검사</li><li>혈청학적검사</li><li>일반혈액검사</li><li>혈당검사 (Glucose, HbA1c)</li><li>지질혈증검사</li><li>심혈관 기능검사</li><li>췌장 기능검사</li><li>빈혈검사</li><li>전해질검사</li><li>통풍·류마티스검사</li></ul></td></tr>
                       <tr><th class="detail-exam-name" scope="row" data-exam-name="소변검사">소변검사</th><td class="detail-exam-content"><p class="exam-content-text">요단백, 요잠혈 등 비뇨기계통 검사</p></td></tr>
                       <tr><th class="detail-exam-name" scope="row" data-exam-name="심전도검사">심전도검사</th><td class="detail-exam-content"><span data-exam-description="ecg"></span></td></tr>
@@ -3283,22 +3204,21 @@
                       <tr><td class="detail-exam-item" colspan="2" data-exam-name="흉부 X선검사"><span>흉부 X선검사</span><span data-national-xray-note></span></td></tr>
                       <tr><th class="detail-exam-name" scope="row" data-exam-name="상복부 초음파">상복부 초음파</th><td class="detail-exam-content"><span data-exam-description="upper"></span></td></tr>
                       <tr><td class="detail-exam-item" colspan="2" data-exam-name="갑상선 초음파">갑상선 초음파</td></tr>
-                      <tr><td class="detail-exam-item" colspan="2" data-exam-name="전립선 초음파 (남)">전립선 초음파 (남)</td></tr>
-                      <tr><td class="detail-exam-item" colspan="2" data-exam-name="자궁 초음파 (여)">자궁 초음파 (여)</td></tr>
-                                          <tr><th class="detail-exam-name" scope="row" data-exam-name="국가검진 대상자">국가검진 대상자</th><td class="detail-exam-content"><span data-national-exam-contents></span></td></tr>
+                      <tr><td class="detail-exam-item" colspan="2" data-exam-name="하복부 초음파 (남 : 전립선, 여 : 자궁・난소・방광)">하복부 초음파 (남 : 전립선, 여 : 자궁・난소・방광)</td></tr>
+                      <tr><td class="detail-exam-item" colspan="2" data-exam-name="유방초음파+유방X선촬영(여)">유방초음파+유방X선촬영(여)</td></tr>
+                      <tr><td class="detail-exam-item" colspan="2" data-exam-name="경동맥초음파(남)">경동맥초음파(남)</td></tr>
+                      <tr><th class="detail-exam-name" scope="row" data-exam-name="국가검진 대상자">국가검진 대상자</th><td class="detail-exam-content"><span data-national-exam-contents></span></td></tr>
                     </tbody>
                     <tbody>
-                      <tr><th class="detail-group-heading" scope="rowgroup" rowspan="3">선택검사<strong class="detail-choice-count">선택 1가지</strong></th><td class="detail-exam-item" colspan="2">가스트로패널 (혈액검사)</td></tr>
+                      <tr><th class="detail-group-heading" scope="rowgroup" rowspan="3">선택검사<strong class="detail-choice-count">선택 1가지</strong></th><td class="detail-exam-item" colspan="2">가스트로패널(혈액검사)</td></tr>
                       <tr><td class="detail-exam-item endoscopy-option" colspan="2">위내시경(일반)</td></tr>
                       <tr><td class="detail-exam-item endoscopy-option" colspan="2">위내시경(수면)</td></tr>
                     </tbody>
                     <tbody>
-                      <tr><th class="detail-group-heading" scope="rowgroup" rowspan="12">선택검사<strong class="detail-choice-count">선택 3가지</strong><p class="exam-caution">※ CT는 최대 2부위까지 선택 가능합니다.</p></th><td class="detail-exam-item endoscopy-option" colspan="2">대장내시경(일반)</td></tr>
+                      <tr><th class="detail-group-heading" scope="rowgroup" rowspan="10">선택검사<strong class="detail-choice-count">선택 3가지</strong><p class="exam-caution">※ CT는 최대 2부위까지 선택 가능합니다.</p></th><td class="detail-exam-item endoscopy-option" colspan="2">대장내시경(일반)</td></tr>
                       <tr><td class="detail-exam-item endoscopy-option" colspan="2">대장내시경(수면)</td></tr>
                       <tr><td class="detail-exam-item" colspan="2">장내미생물검사</td></tr>
                       <tr><td class="detail-exam-item" colspan="2">심장 초음파</td></tr>
-                      <tr><td class="detail-exam-item" colspan="2">경동맥 초음파</td></tr>
-                      <tr><td class="detail-exam-item" colspan="2">유방 초음파 (여)</td></tr>
                       <tr><td class="detail-exam-item" colspan="2">NK 세포활성도 검사</td></tr>
                       <tr><td class="detail-exam-item" colspan="2">심장칼슘스코어링 CT</td></tr>
                       <tr><td class="detail-exam-item" colspan="2">저선량 흉부(폐) CT</td></tr>
@@ -3341,31 +3261,30 @@
                       <colgroup><col class="detail-label-column"><col class="detail-name-column"><col></colgroup>
                       <thead class="detail-exam-head"><tr><th scope="col">구분</th><th scope="col">검사명</th><th scope="col">검사항목</th></tr></thead>
                     <tbody class="detail-basic-exams">
-                      <tr><th class="detail-group-heading" scope="rowgroup" rowspan="12">기본포함<wbr>검사</th><th class="detail-exam-name" scope="row" data-exam-name="기초검사">기초검사</th><td class="detail-exam-content"><p class="exam-content-text">신체계측 및 체성분분석, 혈압, 맥박, 시력, 청력, 문진</p></td></tr>
+                      <tr><th class="detail-group-heading" scope="rowgroup" rowspan="13">기본포함<wbr>검사</th><th class="detail-exam-name" scope="row" data-exam-name="기초검사">기초검사</th><td class="detail-exam-content"><p class="exam-content-text">신체계측 및 체성분분석, 혈압, 맥박, 시력, 청력, 문진</p></td></tr>
                       <tr><th class="detail-exam-name" scope="row" data-exam-name="혈액검사">혈액검사</th><td class="detail-exam-content"><ul class="exam-content-list exam-content-list--blood"><li>종양표지자(간암, 대장암, 췌장암, 난소암 또는 전립선암)</li><li>갑상선 기능검사</li><li>간기능 및 간염검사</li><li>신장 기능검사</li><li>혈청학적검사</li><li>일반혈액검사</li><li>혈당검사 (Glucose, HbA1c)</li><li>지질혈증검사</li><li>심혈관 기능검사</li><li>췌장 기능검사</li><li>빈혈검사</li><li>전해질검사</li><li>통풍·류마티스검사</li></ul></td></tr>
                       <tr><th class="detail-exam-name" scope="row" data-exam-name="소변검사">소변검사</th><td class="detail-exam-content"><p class="exam-content-text">요단백, 요잠혈 등 비뇨기계통 검사</p></td></tr>
                       <tr><th class="detail-exam-name" scope="row" data-exam-name="심전도검사">심전도검사</th><td class="detail-exam-content"><span data-exam-description="ecg"></span></td></tr>
                       <tr><th class="detail-exam-name" scope="row" data-exam-name="안압·안저검사">안압·안저검사</th><td class="detail-exam-content"><span data-exam-description="eye"></span></td></tr>
                       <tr><td class="detail-exam-item" colspan="2" data-exam-name="흉부 X선검사"><span>흉부 X선검사</span><span data-national-xray-note></span></td></tr>
                       <tr><th class="detail-exam-name" scope="row" data-exam-name="상복부 초음파">상복부 초음파</th><td class="detail-exam-content"><span data-exam-description="upper"></span></td></tr>
-                      <tr><td class="detail-exam-item" colspan="2" data-exam-name="항산화/산화 스트레스">항산화/산화 스트레스</td></tr>
                       <tr><td class="detail-exam-item" colspan="2" data-exam-name="갑상선 초음파">갑상선 초음파</td></tr>
-                      <tr><td class="detail-exam-item" colspan="2" data-exam-name="전립선 초음파 (남)">전립선 초음파 (남)</td></tr>
-                      <tr><td class="detail-exam-item" colspan="2" data-exam-name="자궁 초음파 (여)">자궁 초음파 (여)</td></tr>
-                                          <tr><th class="detail-exam-name" scope="row" data-exam-name="국가검진 대상자">국가검진 대상자</th><td class="detail-exam-content"><span data-national-exam-contents></span></td></tr>
+                      <tr><td class="detail-exam-item" colspan="2" data-exam-name="하복부 초음파 (남 : 전립선, 여 : 자궁・난소・방광)">하복부 초음파 (남 : 전립선, 여 : 자궁・난소・방광)</td></tr>
+                      <tr><td class="detail-exam-item" colspan="2" data-exam-name="유방초음파+유방X선촬영(여)">유방초음파+유방X선촬영(여)</td></tr>
+                      <tr><td class="detail-exam-item" colspan="2" data-exam-name="경동맥초음파(남)">경동맥초음파(남)</td></tr>
+                      <tr><td class="detail-exam-item" colspan="2" data-exam-name="항산화/산화 스트레스">항산화/산화 스트레스</td></tr>
+                      <tr><th class="detail-exam-name" scope="row" data-exam-name="국가검진 대상자">국가검진 대상자</th><td class="detail-exam-content"><span data-national-exam-contents></span></td></tr>
                     </tbody>
                     <tbody>
-                      <tr><th class="detail-group-heading" scope="rowgroup" rowspan="3">선택검사<strong class="detail-choice-count">선택 1가지</strong></th><td class="detail-exam-item" colspan="2">가스트로패널 (혈액검사)</td></tr>
+                      <tr><th class="detail-group-heading" scope="rowgroup" rowspan="3">선택검사<strong class="detail-choice-count">선택 1가지</strong></th><td class="detail-exam-item" colspan="2">가스트로패널(혈액검사)</td></tr>
                       <tr><td class="detail-exam-item endoscopy-option" colspan="2">위내시경(일반)</td></tr>
                       <tr><td class="detail-exam-item endoscopy-option" colspan="2">위내시경(수면)</td></tr>
                     </tbody>
                     <tbody>
-                      <tr><th class="detail-group-heading" scope="rowgroup" rowspan="12">선택검사<strong class="detail-choice-count">선택 4가지</strong><p class="exam-caution">※ CT는 최대 2부위까지 선택 가능합니다.</p></th><td class="detail-exam-item endoscopy-option" colspan="2">대장내시경(일반)</td></tr>
+                      <tr><th class="detail-group-heading" scope="rowgroup" rowspan="10">선택검사<strong class="detail-choice-count">선택 4가지</strong><p class="exam-caution">※ CT는 최대 2부위까지 선택 가능합니다.</p></th><td class="detail-exam-item endoscopy-option" colspan="2">대장내시경(일반)</td></tr>
                       <tr><td class="detail-exam-item endoscopy-option" colspan="2">대장내시경(수면)</td></tr>
                       <tr><td class="detail-exam-item" colspan="2">장내미생물검사</td></tr>
                       <tr><td class="detail-exam-item" colspan="2">심장 초음파</td></tr>
-                      <tr><td class="detail-exam-item" colspan="2">경동맥 초음파</td></tr>
-                      <tr><td class="detail-exam-item" colspan="2">유방 초음파 (여)</td></tr>
                       <tr><td class="detail-exam-item" colspan="2">NK 세포활성도 검사</td></tr>
                       <tr><td class="detail-exam-item" colspan="2">심장칼슘스코어링 CT</td></tr>
                       <tr><td class="detail-exam-item" colspan="2">저선량 흉부(폐) CT</td></tr>
@@ -3415,9 +3334,9 @@
                       <thead class="detail-exam-head"><tr><th scope="col">구분</th><th scope="col">검사명</th><th scope="col">검사항목</th></tr></thead>
                     <tbody class="detail-basic-exams">
                       <tr><th class="detail-group-heading" scope="rowgroup" rowspan="4">기본포함<wbr>검사</th><th class="detail-exam-name" scope="row" data-legacy-exam="기초검사">기초검사</th><td class="detail-exam-content"><ul class="legacy-exam-list"><li>혈액·소변검사 70여종, 장비검사 등 기초 일체</li></ul></td></tr>
-                      <tr><th class="detail-exam-name" scope="row" data-legacy-exam="공통 특화검사">공통 특화검사</th><td class="detail-exam-content"><ul class="legacy-exam-list"><li>상복부 초음파</li><li>갑상선 초음파</li><li>호모시스테인</li></ul></td></tr>
-                      <tr><th class="detail-exam-name" scope="row" data-legacy-exam="남성 특화검사">남성 특화검사</th><td class="detail-exam-content"><ul class="legacy-exam-list"><li>전립선 초음파</li><li>남성호르몬(테스토스테론 등)</li><li>FSH</li></ul></td></tr>
-                      <tr><th class="detail-exam-name" scope="row" data-legacy-exam="여성 특화검사">여성 특화검사</th><td class="detail-exam-content"><ul class="legacy-exam-list"><li>유방 초음파</li><li>자궁 초음파</li><li>자궁경부암검사·유방촬영</li></ul></td></tr>
+                      <tr><th class="detail-exam-name" scope="row" data-legacy-exam="공통 특화검사">공통 특화검사</th><td class="detail-exam-content"><ul class="legacy-exam-list"><li>상복부 초음파</li><li>갑상선 초음파</li><li>하복부 초음파 (남 : 전립선, 여 : 자궁・난소・방광)</li><li>호모시스테인</li></ul></td></tr>
+                      <tr><th class="detail-exam-name" scope="row" data-legacy-exam="남성 특화검사">남성 특화검사</th><td class="detail-exam-content"><ul class="legacy-exam-list"><li>남성호르몬(테스토스테론 등)</li><li>FSH</li></ul></td></tr>
+                      <tr><th class="detail-exam-name" scope="row" data-legacy-exam="여성 특화검사">여성 특화검사</th><td class="detail-exam-content"><ul class="legacy-exam-list"><li>유방 초음파</li><li>자궁경부암검사·유방촬영</li></ul></td></tr>
                     </tbody>
                     <tbody>
                       <tr><th class="detail-group-heading" scope="rowgroup" rowspan="2">선택검사<strong class="detail-choice-count">선택 1가지</strong><span class="legacy-choice-note">검진자별 선택</span></th><td class="detail-exam-item endoscopy-option" colspan="2">위내시경(일반)</td></tr>
@@ -3457,12 +3376,12 @@
                       <tr><th class="detail-exam-name" scope="row" data-legacy-exam="정밀초음파">정밀초음파</th><td class="detail-exam-content"><ul class="legacy-exam-list"><li>상복부 초음파</li><li>갑상선 초음파</li><li>경동맥 초음파</li><li>복부대동맥 초음파</li><li>간섬유화검사</li></ul></td></tr>
                       <tr><th class="detail-exam-name" scope="row" data-legacy-exam="정밀혈액검사">정밀혈액검사</th><td class="detail-exam-content"><ul class="legacy-exam-list"><li>NK 세포활성도 검사</li><li>알츠온</li><li>MAST 108종</li><li>활성산소 검사 등</li></ul></td></tr>
                       <tr><th class="detail-exam-name" scope="row" data-legacy-exam="유전자검사">유전자검사</th><td class="detail-exam-content"><ul class="legacy-exam-list"><li>암 5종, 뇌 5종, 심장질환 5종 (총 15종)</li></ul></td></tr>
-                      <tr><th class="detail-exam-name" scope="row" data-legacy-exam="성별 특화검사">성별 특화검사</th><td class="detail-exam-content"><ul class="legacy-exam-list"><li>남녀 암 유전자검사</li><li>유방·자궁·전립선 등 성별 초음파</li></ul></td></tr>
+                      <tr><th class="detail-exam-name" scope="row" data-legacy-exam="성별 특화검사">성별 특화검사</th><td class="detail-exam-content"><ul class="legacy-exam-list"><li>남녀 암 유전자검사</li><li>유방 초음파</li><li>하복부 초음파 (남 : 전립선, 여 : 자궁・난소・방광)</li></ul></td></tr>
                     </tbody>
                     <tbody>
                       <tr><th class="detail-group-heading" scope="rowgroup" rowspan="3">선택검사<strong class="detail-choice-count">선택 1가지</strong></th><td class="detail-exam-item endoscopy-option" colspan="2">위내시경(일반)</td></tr>
                       <tr><td class="detail-exam-item endoscopy-option" colspan="2">위내시경(수면)</td></tr>
-                      <tr><td class="detail-exam-item" colspan="2">가스트로패널 (혈액검사)</td></tr>
+                      <tr><td class="detail-exam-item" colspan="2">가스트로패널(혈액검사)</td></tr>
                     </tbody>
                     <tbody>
                       <tr><th class="detail-group-heading" scope="rowgroup" rowspan="3">선택검사<strong class="detail-choice-count">선택 1가지</strong></th><td class="detail-exam-item endoscopy-option" colspan="2">대장내시경(일반)</td></tr>
@@ -3486,112 +3405,18 @@
               <p class="compare-period">할인 적용 기준 <strong>2027년 2월 27일까지 검진 시</strong></p>
               <p class="compare-scroll-hint" id="compare-scroll-hint-special">표를 좌우로 밀어 패키지별 검사 구성을 비교해 보세요.</p>
               <div class="comparison-scroll" tabindex="0" role="region" aria-label="특화정밀검진 패키지 비교표" aria-describedby="compare-scroll-hint-special">
-                <table class="comparison-table">
-                  <caption class="sr-only">특화정밀검진 패키지별 가격, 기본포함검사 및 선택검사 비교</caption>
-                  <thead><tr><th scope="col" class="compare-label">검진 프로그램</th>
-                    <th scope="col" class="compare-package-heading theme-orange" data-package="digestive"><span>소화기정밀A</span></th><th scope="col" class="compare-package-heading theme-orange-deep" data-package="digestive-b"><span>소화기정밀B</span></th>
-<th scope="col" class="compare-package-heading theme-navy" data-package="cardiovascular"><span>심혈관계정밀</span></th>
-                  <th scope="col" class="compare-package-heading theme-purple" data-package="cerebrovascular"><span>뇌혈관정밀</span></th></tr></thead>
-                  <tbody>
-                    <tr><th scope="row" class="compare-label">패키지 특징</th><td class="theme-orange " data-package="digestive"><p class="compare-description">위·대장내시경을 중심으로 소화기 검진을 원하시는 분을 위한 패키지</p></td><td class="theme-orange-deep " data-package="digestive-b"><p class="compare-description">위내시경과 췌장 MRI를 중심으로 소화기 정밀검진을 원하시는 분을 위한 패키지</p></td><td class="theme-navy " data-package="cardiovascular"><p class="compare-description">심장 초음파와 CT로 심혈관계 정밀검진을 원하시는 분을 위한 패키지</p></td><td class="theme-purple " data-package="cerebrovascular"><p class="compare-description">뇌 MRI·MRA와 경동맥 초음파로 뇌혈관 정밀검진을 원하시는 분을 위한 패키지</p></td></tr>
-                    <tr><th scope="row" class="compare-label">정가</th><td class="theme-orange compare-regular" data-package="digestive"><del>430,000원</del></td><td class="theme-orange-deep compare-regular" data-package="digestive-b"><del>430,000원</del></td><td class="theme-navy compare-regular" data-package="cardiovascular"><del>430,000원</del></td><td class="theme-purple compare-regular" data-package="cerebrovascular"><del>1,000,000원</del></td></tr>
-                    <tr><th scope="row" class="compare-label">할인율</th><td class="theme-orange " data-package="digestive"><span class="compare-discount">30%</span></td><td class="theme-orange-deep " data-package="digestive-b"><span class="compare-discount">30%</span></td><td class="theme-navy " data-package="cardiovascular"><span class="compare-discount">30%</span></td><td class="theme-purple " data-package="cerebrovascular"><span class="compare-discount">40%</span></td></tr>
-                    <tr class="compare-sale-row"><th scope="row" class="compare-label">할인가</th><td class="theme-orange " data-package="digestive"><strong class="compare-sale">300,000<span>원</span></strong></td><td class="theme-orange-deep " data-package="digestive-b"><strong class="compare-sale">300,000<span>원</span></strong></td><td class="theme-navy " data-package="cardiovascular"><strong class="compare-sale">300,000<span>원</span></strong></td><td class="theme-purple " data-package="cerebrovascular"><strong class="compare-sale">600,000<span>원</span></strong></td></tr>
-                    <tr class="compare-basic-row" data-basic-comparison="special"><th scope="rowgroup" class="compare-label" rowspan="4">기본포함검사</th><td class="theme-orange compare-basic-cell" data-package="digestive" rowspan="4"><ul class="compare-included-list"><li data-included-exam="기초검사"><span>기초검사</span></li><li data-included-exam="혈액검사"><span>혈액검사</span></li><li data-included-exam="소변검사"><span>소변검사</span></li><li data-included-exam="심전도검사"><span>심전도검사</span><span data-exam-description="ecg"></span></li><li data-included-exam="안압·안저검사"><span>안압·안저검사</span><span data-exam-description="eye"></span></li><li data-included-exam="흉부 X선검사"><span>흉부 X선검사</span><span data-national-xray-note></span></li><li data-included-exam="상복부 초음파"><span>상복부 초음파</span><span data-exam-description="upper"></span></li><li data-included-exam="국가검진 대상자"><span>국가검진 대상자</span><span data-national-exam-contents></span></li></ul></td><td class="theme-orange-deep compare-basic-cell" data-package="digestive-b" rowspan="4"><ul class="compare-included-list"><li data-included-exam="기초검사"><span>기초검사</span></li><li data-included-exam="혈액검사"><span>혈액검사</span></li><li data-included-exam="소변검사"><span>소변검사</span></li><li data-included-exam="심전도검사"><span>심전도검사</span><span data-exam-description="ecg"></span></li><li data-included-exam="안압·안저검사"><span>안압·안저검사</span><span data-exam-description="eye"></span></li><li data-included-exam="흉부 X선검사"><span>흉부 X선검사</span><span data-national-xray-note></span></li><li data-included-exam="상복부 초음파"><span>상복부 초음파</span><span data-exam-description="upper"></span></li><li data-included-exam="국가검진 대상자"><span>국가검진 대상자</span><span data-national-exam-contents></span></li></ul></td><td class="theme-navy compare-basic-cell" data-package="cardiovascular"><ul class="compare-included-list"><li data-included-exam="기초검사"><span>기초검사</span></li><li data-included-exam="혈액검사"><span>혈액검사</span></li><li data-included-exam="소변검사"><span>소변검사</span></li><li data-included-exam="심전도검사"><span>심전도검사</span><span data-exam-description="ecg"></span></li><li data-included-exam="안압·안저검사"><span>안압·안저검사</span><span data-exam-description="eye"></span></li><li data-included-exam="흉부 X선검사"><span>흉부 X선검사</span><span data-national-xray-note></span></li><li data-included-exam="상복부 초음파"><span>상복부 초음파</span><span data-exam-description="upper"></span></li><li data-included-exam="국가검진 대상자"><span>국가검진 대상자</span><span data-national-exam-contents></span></li></ul></td><td class="theme-purple compare-basic-cell" data-package="cerebrovascular"><ul class="compare-included-list"><li data-included-exam="기초검사"><span>기초검사</span></li><li data-included-exam="혈액검사"><span>혈액검사</span></li><li data-included-exam="소변검사"><span>소변검사</span></li><li data-included-exam="심전도검사"><span>심전도검사</span><span data-exam-description="ecg"></span></li><li data-included-exam="안압·안저검사"><span>안압·안저검사</span><span data-exam-description="eye"></span></li><li data-included-exam="흉부 X선검사"><span>흉부 X선검사</span><span data-national-xray-note></span></li><li data-included-exam="상복부 초음파"><span>상복부 초음파</span><span data-exam-description="upper"></span></li><li data-included-exam="국가검진 대상자"><span>국가검진 대상자</span><span data-national-exam-contents></span></li></ul></td></tr>
-                    <tr class="compare-added-row"><td class="theme-navy compare-added-cell" data-package="cardiovascular"><span class="compare-added-exam" data-included-exam="동맥경화도검사">동맥경화도검사</span></td><td class="theme-purple compare-added-cell" data-package="cerebrovascular"><span class="compare-added-exam" data-included-exam="경동맥 초음파">경동맥 초음파</span></td></tr>
-                    <tr class="compare-added-row"><td class="theme-navy compare-added-cell" data-package="cardiovascular"><span class="compare-added-exam" data-included-exam="심장 초음파">심장 초음파</span></td><td class="theme-purple compare-added-cell" data-package="cerebrovascular"><span class="compare-added-exam" data-included-exam="뇌 MRI (뇌조직) (Full 스캔)">뇌 MRI (뇌조직) (Full 스캔)</span></td></tr>
-                    <tr class="compare-added-row"><td class="theme-navy compare-added-cell" data-package="cardiovascular"><span class="compare-added-exam" data-included-exam="심장칼슘스코어링 CT">심장칼슘스코어링 CT</span></td><td class="theme-purple compare-added-cell" data-package="cerebrovascular"><span class="compare-added-exam" data-included-exam="뇌 MRA (뇌혈관)">뇌 MRA (뇌혈관)</span></td></tr>
-                    <tr><th scope="row" class="compare-label">선택검사</th><td class="theme-orange" data-package="digestive">                    <fieldset class="selection-fieldset compare-choice-group">
-                      <legend class="selection-legend">선택 1가지</legend>
-
-                      <ul class="compare-choice-list">
-                        <li class="endoscopy-option">위내시경(일반)</li>
-                        <li class="endoscopy-option">위내시경(수면)</li>
-                      </ul>
-                    </fieldset>
-                    <div class="compare-group-plus" aria-hidden="true">+</div>
-                    <fieldset class="selection-fieldset compare-choice-group">
-                      <legend class="selection-legend">선택 1가지</legend>
-
-                      <ul class="compare-choice-list">
-                        <li>갑상선 초음파</li>
-                        <li>전립선 초음파 (남)</li>
-                        <li>자궁 초음파 (여)</li>
-                      </ul>
-                    </fieldset>
-                    <div class="compare-group-plus" aria-hidden="true">+</div>
-                    <fieldset class="selection-fieldset compare-choice-group">
-                      <legend class="selection-legend">선택 1가지</legend>
-
-                      <ul class="compare-choice-list">
-                        <li class="endoscopy-option">대장내시경(일반)</li>
-                        <li class="endoscopy-option">대장내시경(수면)</li>
-                      </ul>
-                    </fieldset></td><td class="theme-orange-deep" data-package="digestive-b">                    <fieldset class="selection-fieldset compare-choice-group">
-                      <legend class="selection-legend">선택 1가지</legend>
-
-                      <ul class="compare-choice-list">
-                        <li class="endoscopy-option">위내시경(일반)</li>
-                        <li class="endoscopy-option">위내시경(수면)</li>
-                      </ul>
-                    </fieldset>
-                    <div class="compare-group-plus" aria-hidden="true">+</div>
-                    <fieldset class="selection-fieldset compare-choice-group">
-                      <legend class="selection-legend">선택 1가지</legend>
-
-                      <ul class="compare-choice-list">
-                        <li>갑상선 초음파</li>
-                        <li>전립선 초음파 (남)</li>
-                        <li>자궁 초음파 (여)</li>
-                      </ul>
-                    </fieldset>
-                    <div class="compare-group-plus" aria-hidden="true">+</div>
-                    <fieldset class="selection-fieldset compare-choice-group">
-                      <legend class="selection-legend">선택 1가지</legend>
-
-                      <ul class="compare-choice-list">
-                        <li class="mri-equipment-option"><span class="compare-tab-bubble mri-equipment-bubble">3.0T MRI장비</span><span>췌장 MRI</span></li>
-                      </ul>
-                    </fieldset></td><td class="theme-navy" data-package="cardiovascular">                    <fieldset class="selection-fieldset compare-choice-group">
-                      <legend class="selection-legend">선택 1가지</legend>
-
-                      <ul class="compare-choice-list">
-                        <li>가스트로패널 (혈액검사)</li>
-                        <li class="endoscopy-option">위내시경(일반)</li>
-                        <li class="endoscopy-option">위내시경(수면)</li>
-                      </ul>
-                    </fieldset>
-                    <div class="compare-group-plus" aria-hidden="true">+</div>
-                    <fieldset class="selection-fieldset compare-choice-group">
-                      <legend class="selection-legend">선택 1가지</legend>
-
-                      <ul class="compare-choice-list">
-                        <li>갑상선 초음파</li>
-                        <li>전립선 초음파 (남)</li>
-                        <li>자궁 초음파 (여)</li>
-                      </ul>
-                    </fieldset></td><td class="theme-purple " data-package="cerebrovascular">                    <fieldset class="selection-fieldset compare-choice-group">
-                      <legend class="selection-legend">선택 1가지</legend>
-
-                      <ul class="compare-choice-list">
-                        <li>가스트로패널 (혈액검사)</li>
-                        <li class="endoscopy-option">위내시경(일반)</li>
-                        <li class="endoscopy-option">위내시경(수면)</li>
-                      </ul>
-                    </fieldset>
-                    <div class="compare-group-plus" aria-hidden="true">+</div>
-                    <fieldset class="selection-fieldset compare-choice-group">
-                      <legend class="selection-legend">선택 1가지</legend>
-
-                      <ul class="compare-choice-list">
-                        <li>갑상선 초음파</li>
-                        <li>전립선 초음파 (남)</li>
-                        <li>자궁 초음파 (여)</li>
-                      </ul>
-                    </fieldset></td></tr>
+                <table class="comparison-table"><caption class="sr-only">특화정밀검진 패키지별 가격, 기본포함검사 및 선택검사 비교</caption><thead><tr><th scope="col" class="compare-label">검진 프로그램</th><th scope="col" class="compare-package-heading theme-orange" data-package="digestive"><span>소화기정밀A</span></th><th scope="col" class="compare-package-heading theme-orange-deep" data-package="digestive-b"><span>소화기정밀B</span></th><th scope="col" class="compare-package-heading theme-navy" data-package="cardiovascular"><span>심혈관계정밀</span></th><th scope="col" class="compare-package-heading theme-purple" data-package="cerebrovascular"><span>뇌혈관정밀</span></th></tr></thead><tbody>
+                    <tr><th scope="row" class="compare-label">패키지 특징</th><td class="theme-orange " data-package="digestive"><p class="compare-description">위·대장내시경을 중심으로 소화기 검진을 원하시는 분을 위한 패키지</p></td><td class="theme-orange-deep " data-package="digestive-b"><p class="compare-description">위 검사와 췌장 MRI를 중심으로 소화기 정밀검진을 원하시는 분을 위한 패키지</p></td><td class="theme-navy " data-package="cardiovascular"><p class="compare-description">동맥경화도검사와 심장 초음파 또는 CT로 심혈관계 정밀검진을 원하시는 분을 위한 패키지</p></td><td class="theme-purple " data-package="cerebrovascular"><p class="compare-description">뇌 MRI·MRA와 경동맥 초음파로 뇌혈관 정밀검진을 원하시는 분을 위한 패키지</p></td></tr>
+                    <tr><th scope="row" class="compare-label">정가</th><td class="theme-orange compare-regular" data-package="digestive"><del>430,000원</del></td><td class="theme-orange-deep compare-regular" data-package="digestive-b"><del>580,000원</del></td><td class="theme-navy compare-regular" data-package="cardiovascular"><del>430,000원</del></td><td class="theme-purple compare-regular" data-package="cerebrovascular"><del>1,000,000원</del></td></tr>
+                    <tr><th scope="row" class="compare-label">할인율</th><td class="theme-orange " data-package="digestive"><span class="compare-discount">30%</span></td><td class="theme-orange-deep " data-package="digestive-b"><span class="compare-discount">약 31%</span></td><td class="theme-navy " data-package="cardiovascular"><span class="compare-discount">30%</span></td><td class="theme-purple " data-package="cerebrovascular"><span class="compare-discount">40%</span></td></tr>
+                    <tr class="compare-sale-row"><th scope="row" class="compare-label">할인가</th><td class="theme-orange " data-package="digestive"><strong class="compare-sale">300,000<span>원</span></strong></td><td class="theme-orange-deep " data-package="digestive-b"><strong class="compare-sale">400,000<span>원</span></strong></td><td class="theme-navy " data-package="cardiovascular"><strong class="compare-sale">300,000<span>원</span></strong></td><td class="theme-purple " data-package="cerebrovascular"><strong class="compare-sale">600,000<span>원</span></strong></td></tr>
+                    <tr class="compare-basic-row" data-basic-comparison="special"><th scope="rowgroup" class="compare-label" rowspan="4">기본포함검사</th><td class="theme-orange compare-basic-cell" data-package="digestive" rowspan="4"><ul class="compare-included-list"><li data-included-exam="기초검사"><span>기초검사</span></li><li data-included-exam="혈액검사"><span>혈액검사</span></li><li data-included-exam="소변검사"><span>소변검사</span></li><li data-included-exam="심전도검사"><span>심전도검사</span><span data-exam-description="ecg"></span></li><li data-included-exam="안압·안저검사"><span>안압·안저검사</span><span data-exam-description="eye"></span></li><li data-included-exam="흉부 X선검사"><span>흉부 X선검사</span><span data-national-xray-note></span></li><li data-included-exam="상복부 초음파"><span>상복부 초음파</span><span data-exam-description="upper"></span></li><li data-included-exam="갑상선 초음파"><span>갑상선 초음파</span></li><li data-included-exam="하복부 초음파 (남 : 전립선, 여 : 자궁・난소・방광)"><span>하복부 초음파 (남 : 전립선, 여 : 자궁・난소・방광)</span></li><li data-included-exam="국가검진 대상자"><span>국가검진 대상자</span><span data-national-exam-contents></span></li></ul></td><td class="theme-orange-deep compare-basic-cell" data-package="digestive-b"><ul class="compare-included-list"><li data-included-exam="기초검사"><span>기초검사</span></li><li data-included-exam="혈액검사"><span>혈액검사</span></li><li data-included-exam="소변검사"><span>소변검사</span></li><li data-included-exam="심전도검사"><span>심전도검사</span><span data-exam-description="ecg"></span></li><li data-included-exam="안압·안저검사"><span>안압·안저검사</span><span data-exam-description="eye"></span></li><li data-included-exam="흉부 X선검사"><span>흉부 X선검사</span><span data-national-xray-note></span></li><li data-included-exam="상복부 초음파"><span>상복부 초음파</span><span data-exam-description="upper"></span></li><li data-included-exam="갑상선 초음파"><span>갑상선 초음파</span></li><li data-included-exam="하복부 초음파 (남 : 전립선, 여 : 자궁・난소・방광)"><span>하복부 초음파 (남 : 전립선, 여 : 자궁・난소・방광)</span></li><li data-included-exam="국가검진 대상자"><span>국가검진 대상자</span><span data-national-exam-contents></span></li></ul></td><td class="theme-navy compare-basic-cell" data-package="cardiovascular"><ul class="compare-included-list"><li data-included-exam="기초검사"><span>기초검사</span></li><li data-included-exam="혈액검사"><span>혈액검사</span></li><li data-included-exam="소변검사"><span>소변검사</span></li><li data-included-exam="심전도검사"><span>심전도검사</span><span data-exam-description="ecg"></span></li><li data-included-exam="안압·안저검사"><span>안압·안저검사</span><span data-exam-description="eye"></span></li><li data-included-exam="흉부 X선검사"><span>흉부 X선검사</span><span data-national-xray-note></span></li><li data-included-exam="상복부 초음파"><span>상복부 초음파</span><span data-exam-description="upper"></span></li><li data-included-exam="갑상선 초음파"><span>갑상선 초음파</span></li><li data-included-exam="하복부 초음파 (남 : 전립선, 여 : 자궁・난소・방광)"><span>하복부 초음파 (남 : 전립선, 여 : 자궁・난소・방광)</span></li><li data-included-exam="국가검진 대상자"><span>국가검진 대상자</span><span data-national-exam-contents></span></li></ul></td><td class="theme-purple compare-basic-cell" data-package="cerebrovascular"><ul class="compare-included-list"><li data-included-exam="기초검사"><span>기초검사</span></li><li data-included-exam="혈액검사"><span>혈액검사</span></li><li data-included-exam="소변검사"><span>소변검사</span></li><li data-included-exam="심전도검사"><span>심전도검사</span><span data-exam-description="ecg"></span></li><li data-included-exam="안압·안저검사"><span>안압·안저검사</span><span data-exam-description="eye"></span></li><li data-included-exam="흉부 X선검사"><span>흉부 X선검사</span><span data-national-xray-note></span></li><li data-included-exam="상복부 초음파"><span>상복부 초음파</span><span data-exam-description="upper"></span></li><li data-included-exam="갑상선 초음파"><span>갑상선 초음파</span></li><li data-included-exam="하복부 초음파 (남 : 전립선, 여 : 자궁・난소・방광)"><span>하복부 초음파 (남 : 전립선, 여 : 자궁・난소・방광)</span></li><li data-included-exam="국가검진 대상자"><span>국가검진 대상자</span><span data-national-exam-contents></span></li></ul></td></tr>
+                    <tr class="compare-added-row"><td class="theme-orange-deep compare-added-cell" data-package="digestive-b" rowspan="3"><fieldset class="selection-fieldset compare-choice-group fixed-mri-group"><legend class="selection-legend">기본 포함</legend><ul class="compare-included-list"><li class="mri-equipment-option" data-included-exam="췌장 MRI"><span class="compare-tab-bubble mri-equipment-bubble">3.0T MRI장비</span><span>췌장 MRI</span></li></ul></fieldset></td><td class="theme-navy compare-added-cell" data-package="cardiovascular" rowspan="3"><span class="compare-added-exam" data-included-exam="동맥경화도검사">동맥경화도검사</span></td><td class="theme-purple compare-added-cell" data-package="cerebrovascular"><span class="compare-added-exam" data-included-exam="경동맥 초음파">경동맥 초음파</span></td></tr>
+                    <tr class="compare-added-row"><td class="theme-purple compare-added-cell" data-package="cerebrovascular"><span class="compare-added-exam" data-included-exam="뇌 MRI (뇌조직) (Full 스캔)">뇌 MRI (뇌조직) (Full 스캔)</span></td></tr>
+                    <tr class="compare-added-row"><td class="theme-purple compare-added-cell" data-package="cerebrovascular"><span class="compare-added-exam" data-included-exam="뇌 MRA (뇌혈관)">뇌 MRA (뇌혈관)</span></td></tr>
+                    <tr><th scope="row" class="compare-label">선택검사</th><td class="theme-orange " data-package="digestive"><fieldset class="selection-fieldset compare-choice-group"><legend class="selection-legend">선택 1가지</legend><ul class="compare-choice-list"><li class="endoscopy-option">위내시경(일반)</li><li class="endoscopy-option">위내시경(수면)</li></ul></fieldset><div class="compare-group-plus" aria-hidden="true">+</div><fieldset class="selection-fieldset compare-choice-group"><legend class="selection-legend">선택 1가지</legend><ul class="compare-choice-list"><li class="endoscopy-option">대장내시경(일반)</li><li class="endoscopy-option">대장내시경(수면)</li></ul></fieldset></td><td class="theme-orange-deep " data-package="digestive-b"><fieldset class="selection-fieldset compare-choice-group"><legend class="selection-legend">선택 1가지</legend><ul class="compare-choice-list"><li class="endoscopy-option">위내시경(일반)</li><li class="endoscopy-option">위내시경(수면)</li><li>가스트로패널(혈액검사)</li></ul></fieldset></td><td class="theme-navy " data-package="cardiovascular"><fieldset class="selection-fieldset compare-choice-group"><legend class="selection-legend">선택 1가지</legend><ul class="compare-choice-list"><li>가스트로패널(혈액검사)</li><li class="endoscopy-option">위내시경(일반)</li><li class="endoscopy-option">위내시경(수면)</li></ul></fieldset><div class="compare-group-plus" aria-hidden="true">+</div><fieldset class="selection-fieldset compare-choice-group"><legend class="selection-legend">선택 1가지</legend><ul class="compare-choice-list"><li>심장 초음파</li><li>심장칼슘스코어링 CT</li></ul></fieldset></td><td class="theme-purple " data-package="cerebrovascular"><fieldset class="selection-fieldset compare-choice-group"><legend class="selection-legend">선택 1가지</legend><ul class="compare-choice-list"><li>가스트로패널(혈액검사)</li><li class="endoscopy-option">위내시경(일반)</li><li class="endoscopy-option">위내시경(수면)</li></ul></fieldset></td></tr>
                     <tr><th scope="row" class="compare-label">상담 예약</th><td class="theme-orange " data-package="digestive"><input type="radio" class="pkg-radio" name="package" value="2027 소화기정밀A" data-compare-package="digestive" hidden><a class="button compare-book" href="#booking" data-book-package="digestive">소화기정밀A 상담 신청</a></td><td class="theme-orange-deep " data-package="digestive-b"><input type="radio" class="pkg-radio" name="package" value="2027 소화기정밀B" data-compare-package="digestive-b" hidden><a class="button compare-book" href="#booking" data-book-package="digestive-b">소화기정밀B 상담 신청</a></td><td class="theme-navy " data-package="cardiovascular"><input type="radio" class="pkg-radio" name="package" value="2027 심혈관계정밀" data-compare-package="cardiovascular" hidden><a class="button compare-book" href="#booking" data-book-package="cardiovascular">심혈관계정밀 상담 신청</a></td><td class="theme-purple " data-package="cerebrovascular"><input type="radio" class="pkg-radio" name="package" value="2027 뇌혈관정밀" data-compare-package="cerebrovascular" hidden><a class="button compare-book" href="#booking" data-book-package="cerebrovascular">뇌혈관정밀 상담 신청</a></td></tr>
-                  </tbody>
-                </table>
+                  </tbody></table>
               </div>
 
               <article class="package-detail theme-orange" id="package-detail-digestive" data-package-detail="digestive" aria-labelledby="detail-title-digestive" hidden>
@@ -3620,23 +3445,20 @@
                       <colgroup><col class="detail-label-column"><col class="detail-name-column"><col></colgroup>
                       <thead class="detail-exam-head"><tr><th scope="col">구분</th><th scope="col">검사명</th><th scope="col">검사항목</th></tr></thead>
                     <tbody class="detail-basic-exams">
-                      <tr><th class="detail-group-heading" scope="rowgroup" rowspan="8">기본포함<wbr>검사</th><th class="detail-exam-name" scope="row" data-exam-name="기초검사">기초검사</th><td class="detail-exam-content"><p class="exam-content-text">신체계측 및 체성분분석, 혈압, 맥박, 시력, 청력, 문진</p></td></tr>
+                      <tr><th class="detail-group-heading" scope="rowgroup" rowspan="10">기본포함<wbr>검사</th><th class="detail-exam-name" scope="row" data-exam-name="기초검사">기초검사</th><td class="detail-exam-content"><p class="exam-content-text">신체계측 및 체성분분석, 혈압, 맥박, 시력, 청력, 문진</p></td></tr>
                       <tr><th class="detail-exam-name" scope="row" data-exam-name="혈액검사">혈액검사</th><td class="detail-exam-content"><ul class="exam-content-list exam-content-list--blood"><li>종양표지자(간암, 대장암, 췌장암, 난소암 또는 전립선암)</li><li>갑상선 기능검사</li><li>간기능 및 간염검사</li><li>신장 기능검사</li><li>혈청학적검사</li><li>일반혈액검사</li><li>혈당검사 (Glucose, HbA1c)</li><li>지질혈증검사</li><li>심혈관 기능검사</li><li>췌장 기능검사</li><li>빈혈검사</li><li>전해질검사</li><li>통풍·류마티스검사</li></ul></td></tr>
                       <tr><th class="detail-exam-name" scope="row" data-exam-name="소변검사">소변검사</th><td class="detail-exam-content"><p class="exam-content-text">요단백, 요잠혈 등 비뇨기계통 검사</p></td></tr>
                       <tr><th class="detail-exam-name" scope="row" data-exam-name="심전도검사">심전도검사</th><td class="detail-exam-content"><span data-exam-description="ecg"></span></td></tr>
                       <tr><th class="detail-exam-name" scope="row" data-exam-name="안압·안저검사">안압·안저검사</th><td class="detail-exam-content"><span data-exam-description="eye"></span></td></tr>
                       <tr><td class="detail-exam-item" colspan="2" data-exam-name="흉부 X선검사"><span>흉부 X선검사</span><span data-national-xray-note></span></td></tr>
                       <tr><th class="detail-exam-name" scope="row" data-exam-name="상복부 초음파">상복부 초음파</th><td class="detail-exam-content"><span data-exam-description="upper"></span></td></tr>
-                                          <tr><th class="detail-exam-name" scope="row" data-exam-name="국가검진 대상자">국가검진 대상자</th><td class="detail-exam-content"><span data-national-exam-contents></span></td></tr>
+                      <tr><td class="detail-exam-item" colspan="2" data-exam-name="갑상선 초음파">갑상선 초음파</td></tr>
+                      <tr><td class="detail-exam-item" colspan="2" data-exam-name="하복부 초음파 (남 : 전립선, 여 : 자궁・난소・방광)">하복부 초음파 (남 : 전립선, 여 : 자궁・난소・방광)</td></tr>
+                      <tr><th class="detail-exam-name" scope="row" data-exam-name="국가검진 대상자">국가검진 대상자</th><td class="detail-exam-content"><span data-national-exam-contents></span></td></tr>
                     </tbody>
                     <tbody>
                       <tr><th class="detail-group-heading" scope="rowgroup" rowspan="2">선택검사<strong class="detail-choice-count">선택 1가지</strong></th><td class="detail-exam-item endoscopy-option" colspan="2">위내시경(일반)</td></tr>
                       <tr><td class="detail-exam-item endoscopy-option" colspan="2">위내시경(수면)</td></tr>
-                    </tbody>
-                    <tbody>
-                      <tr><th class="detail-group-heading" scope="rowgroup" rowspan="3">선택검사<strong class="detail-choice-count">선택 1가지</strong></th><td class="detail-exam-item" colspan="2">갑상선 초음파</td></tr>
-                      <tr><td class="detail-exam-item" colspan="2">전립선 초음파 (남)</td></tr>
-                      <tr><td class="detail-exam-item" colspan="2">자궁 초음파 (여)</td></tr>
                     </tbody>
                     <tbody>
                       <tr><th class="detail-group-heading" scope="rowgroup" rowspan="2">선택검사<strong class="detail-choice-count">선택 1가지</strong></th><td class="detail-exam-item endoscopy-option" colspan="2">대장내시경(일반)</td></tr>
@@ -3657,15 +3479,15 @@
                   <span class="detail-recommendation-mark" aria-hidden="true">✓</span>
                   <div>
                     <h4 id="detail-recommendation-digestive-b">이런 분께 추천합니다.</h4>
-                    <p>위내시경과 췌장 MRI를 중심으로 소화기 정밀검진을 원하시는 분을 위한 패키지</p>
+                    <p>위 검사와 췌장 MRI를 중심으로 소화기 정밀검진을 원하시는 분을 위한 패키지</p>
                   </div>
                 </section>
                 <section class="detail-block detail-cost" aria-labelledby="detail-cost-digestive-b">
                   <h4 class="detail-section-title" id="detail-cost-digestive-b">검진비용</h4>
                   <dl class="detail-price-list">
-                    <div><dt>정가</dt><dd><del>430,000원</del></dd></div>
-                    <div><dt>할인율</dt><dd><span class="compare-discount">30%</span></dd></div>
-                    <div class="detail-sale-price"><dt>할인가</dt><dd>300,000<span>원</span></dd></div>
+                    <div><dt>정가</dt><dd><del>580,000원</del></dd></div>
+                    <div><dt>할인율</dt><dd><span class="compare-discount">약 31%</span></dd></div>
+                    <div class="detail-sale-price"><dt>할인가</dt><dd>400,000<span>원</span></dd></div>
                   </dl>
                   <p class="detail-discount-period">할인 적용 기준: <strong>2027년 2월 27일까지 검진 시</strong></p>
                 </section>
@@ -3677,26 +3499,22 @@
                       <colgroup><col class="detail-label-column"><col class="detail-name-column"><col></colgroup>
                       <thead class="detail-exam-head"><tr><th scope="col">구분</th><th scope="col">검사명</th><th scope="col">검사항목</th></tr></thead>
                     <tbody class="detail-basic-exams">
-                      <tr><th class="detail-group-heading" scope="rowgroup" rowspan="8">기본포함<wbr>검사</th><th class="detail-exam-name" scope="row" data-exam-name="기초검사">기초검사</th><td class="detail-exam-content"><p class="exam-content-text">신체계측 및 체성분분석, 혈압, 맥박, 시력, 청력, 문진</p></td></tr>
+                      <tr><th class="detail-group-heading" scope="rowgroup" rowspan="11">기본포함<wbr>검사</th><th class="detail-exam-name" scope="row" data-exam-name="기초검사">기초검사</th><td class="detail-exam-content"><p class="exam-content-text">신체계측 및 체성분분석, 혈압, 맥박, 시력, 청력, 문진</p></td></tr>
                       <tr><th class="detail-exam-name" scope="row" data-exam-name="혈액검사">혈액검사</th><td class="detail-exam-content"><ul class="exam-content-list exam-content-list--blood"><li>종양표지자(간암, 대장암, 췌장암, 난소암 또는 전립선암)</li><li>갑상선 기능검사</li><li>간기능 및 간염검사</li><li>신장 기능검사</li><li>혈청학적검사</li><li>일반혈액검사</li><li>혈당검사 (Glucose, HbA1c)</li><li>지질혈증검사</li><li>심혈관 기능검사</li><li>췌장 기능검사</li><li>빈혈검사</li><li>전해질검사</li><li>통풍·류마티스검사</li></ul></td></tr>
                       <tr><th class="detail-exam-name" scope="row" data-exam-name="소변검사">소변검사</th><td class="detail-exam-content"><p class="exam-content-text">요단백, 요잠혈 등 비뇨기계통 검사</p></td></tr>
                       <tr><th class="detail-exam-name" scope="row" data-exam-name="심전도검사">심전도검사</th><td class="detail-exam-content"><span data-exam-description="ecg"></span></td></tr>
                       <tr><th class="detail-exam-name" scope="row" data-exam-name="안압·안저검사">안압·안저검사</th><td class="detail-exam-content"><span data-exam-description="eye"></span></td></tr>
                       <tr><td class="detail-exam-item" colspan="2" data-exam-name="흉부 X선검사"><span>흉부 X선검사</span><span data-national-xray-note></span></td></tr>
                       <tr><th class="detail-exam-name" scope="row" data-exam-name="상복부 초음파">상복부 초음파</th><td class="detail-exam-content"><span data-exam-description="upper"></span></td></tr>
-                                          <tr><th class="detail-exam-name" scope="row" data-exam-name="국가검진 대상자">국가검진 대상자</th><td class="detail-exam-content"><span data-national-exam-contents></span></td></tr>
+                      <tr><td class="detail-exam-item" colspan="2" data-exam-name="갑상선 초음파">갑상선 초음파</td></tr>
+                      <tr><td class="detail-exam-item" colspan="2" data-exam-name="하복부 초음파 (남 : 전립선, 여 : 자궁・난소・방광)">하복부 초음파 (남 : 전립선, 여 : 자궁・난소・방광)</td></tr>
+                      <tr><td class="detail-exam-item" colspan="2" data-exam-name="췌장 MRI"><fieldset class="selection-fieldset compare-choice-group fixed-mri-group"><legend class="selection-legend">기본 포함</legend><ul class="compare-included-list"><li class="mri-equipment-option" data-included-exam="췌장 MRI"><span class="compare-tab-bubble mri-equipment-bubble">3.0T MRI장비</span><span>췌장 MRI</span></li></ul></fieldset></td></tr>
+                      <tr><th class="detail-exam-name" scope="row" data-exam-name="국가검진 대상자">국가검진 대상자</th><td class="detail-exam-content"><span data-national-exam-contents></span></td></tr>
                     </tbody>
                     <tbody>
-                      <tr><th class="detail-group-heading" scope="rowgroup" rowspan="2">선택검사<strong class="detail-choice-count">선택 1가지</strong></th><td class="detail-exam-item endoscopy-option" colspan="2">위내시경(일반)</td></tr>
+                      <tr><th class="detail-group-heading" scope="rowgroup" rowspan="3">선택검사<strong class="detail-choice-count">선택 1가지</strong></th><td class="detail-exam-item endoscopy-option" colspan="2">위내시경(일반)</td></tr>
                       <tr><td class="detail-exam-item endoscopy-option" colspan="2">위내시경(수면)</td></tr>
-                    </tbody>
-                    <tbody>
-                      <tr><th class="detail-group-heading" scope="rowgroup" rowspan="3">선택검사<strong class="detail-choice-count">선택 1가지</strong></th><td class="detail-exam-item" colspan="2">갑상선 초음파</td></tr>
-                      <tr><td class="detail-exam-item" colspan="2">전립선 초음파 (남)</td></tr>
-                      <tr><td class="detail-exam-item" colspan="2">자궁 초음파 (여)</td></tr>
-                    </tbody>
-                    <tbody>
-                      <tr><th class="detail-group-heading" scope="rowgroup" rowspan="1">선택검사<strong class="detail-choice-count">선택 1가지</strong></th><td class="detail-exam-item mri-equipment-option" colspan="2"><span class="compare-tab-bubble mri-equipment-bubble">3.0T MRI장비</span><span>췌장 MRI</span></td></tr>
+                      <tr><td class="detail-exam-item" colspan="2">가스트로패널(혈액검사)</td></tr>
                     </tbody>
                     </table>
                   </div>
@@ -3713,7 +3531,7 @@
                   <span class="detail-recommendation-mark" aria-hidden="true">✓</span>
                   <div>
                     <h4 id="detail-recommendation-cardiovascular">이런 분께 추천합니다.</h4>
-                    <p>심장 초음파와 CT로 심혈관계 정밀검진을 원하시는 분을 위한 패키지</p>
+                    <p>동맥경화도검사와 심장 초음파 또는 CT로 심혈관계 정밀검진을 원하시는 분을 위한 패키지</p>
                   </div>
                 </section>
                 <section class="detail-block detail-cost" aria-labelledby="detail-cost-cardiovascular">
@@ -3740,20 +3558,19 @@
                       <tr><th class="detail-exam-name" scope="row" data-exam-name="안압·안저검사">안압·안저검사</th><td class="detail-exam-content"><span data-exam-description="eye"></span></td></tr>
                       <tr><td class="detail-exam-item" colspan="2" data-exam-name="흉부 X선검사"><span>흉부 X선검사</span><span data-national-xray-note></span></td></tr>
                       <tr><th class="detail-exam-name" scope="row" data-exam-name="상복부 초음파">상복부 초음파</th><td class="detail-exam-content"><span data-exam-description="upper"></span></td></tr>
+                      <tr><td class="detail-exam-item" colspan="2" data-exam-name="갑상선 초음파">갑상선 초음파</td></tr>
+                      <tr><td class="detail-exam-item" colspan="2" data-exam-name="하복부 초음파 (남 : 전립선, 여 : 자궁・난소・방광)">하복부 초음파 (남 : 전립선, 여 : 자궁・난소・방광)</td></tr>
                       <tr><td class="detail-exam-item" colspan="2" data-exam-name="동맥경화도검사">동맥경화도검사</td></tr>
-                      <tr><td class="detail-exam-item" colspan="2" data-exam-name="심장 초음파">심장 초음파</td></tr>
-                      <tr><td class="detail-exam-item" colspan="2" data-exam-name="심장칼슘스코어링 CT">심장칼슘스코어링 CT</td></tr>
-                                          <tr><th class="detail-exam-name" scope="row" data-exam-name="국가검진 대상자">국가검진 대상자</th><td class="detail-exam-content"><span data-national-exam-contents></span></td></tr>
+                      <tr><th class="detail-exam-name" scope="row" data-exam-name="국가검진 대상자">국가검진 대상자</th><td class="detail-exam-content"><span data-national-exam-contents></span></td></tr>
                     </tbody>
                     <tbody>
-                      <tr><th class="detail-group-heading" scope="rowgroup" rowspan="3">선택검사<strong class="detail-choice-count">선택 1가지</strong></th><td class="detail-exam-item" colspan="2">가스트로패널 (혈액검사)</td></tr>
+                      <tr><th class="detail-group-heading" scope="rowgroup" rowspan="3">선택검사<strong class="detail-choice-count">선택 1가지</strong></th><td class="detail-exam-item" colspan="2">가스트로패널(혈액검사)</td></tr>
                       <tr><td class="detail-exam-item endoscopy-option" colspan="2">위내시경(일반)</td></tr>
                       <tr><td class="detail-exam-item endoscopy-option" colspan="2">위내시경(수면)</td></tr>
                     </tbody>
                     <tbody>
-                      <tr><th class="detail-group-heading" scope="rowgroup" rowspan="3">선택검사<strong class="detail-choice-count">선택 1가지</strong></th><td class="detail-exam-item" colspan="2">갑상선 초음파</td></tr>
-                      <tr><td class="detail-exam-item" colspan="2">전립선 초음파 (남)</td></tr>
-                      <tr><td class="detail-exam-item" colspan="2">자궁 초음파 (여)</td></tr>
+                      <tr><th class="detail-group-heading" scope="rowgroup" rowspan="2">선택검사<strong class="detail-choice-count">선택 1가지</strong></th><td class="detail-exam-item" colspan="2">심장 초음파</td></tr>
+                      <tr><td class="detail-exam-item" colspan="2">심장칼슘스코어링 CT</td></tr>
                     </tbody>
                     </table>
                   </div>
@@ -3790,27 +3607,24 @@
                       <colgroup><col class="detail-label-column"><col class="detail-name-column"><col></colgroup>
                       <thead class="detail-exam-head"><tr><th scope="col">구분</th><th scope="col">검사명</th><th scope="col">검사항목</th></tr></thead>
                     <tbody class="detail-basic-exams">
-                      <tr><th class="detail-group-heading" scope="rowgroup" rowspan="11">기본포함<wbr>검사</th><th class="detail-exam-name" scope="row" data-exam-name="기초검사">기초검사</th><td class="detail-exam-content"><p class="exam-content-text">신체계측 및 체성분분석, 혈압, 맥박, 시력, 청력, 문진</p></td></tr>
+                      <tr><th class="detail-group-heading" scope="rowgroup" rowspan="13">기본포함<wbr>검사</th><th class="detail-exam-name" scope="row" data-exam-name="기초검사">기초검사</th><td class="detail-exam-content"><p class="exam-content-text">신체계측 및 체성분분석, 혈압, 맥박, 시력, 청력, 문진</p></td></tr>
                       <tr><th class="detail-exam-name" scope="row" data-exam-name="혈액검사">혈액검사</th><td class="detail-exam-content"><ul class="exam-content-list exam-content-list--blood"><li>종양표지자(간암, 대장암, 췌장암, 난소암 또는 전립선암)</li><li>갑상선 기능검사</li><li>간기능 및 간염검사</li><li>신장 기능검사</li><li>혈청학적검사</li><li>일반혈액검사</li><li>혈당검사 (Glucose, HbA1c)</li><li>지질혈증검사</li><li>심혈관 기능검사</li><li>췌장 기능검사</li><li>빈혈검사</li><li>전해질검사</li><li>통풍·류마티스검사</li></ul></td></tr>
                       <tr><th class="detail-exam-name" scope="row" data-exam-name="소변검사">소변검사</th><td class="detail-exam-content"><p class="exam-content-text">요단백, 요잠혈 등 비뇨기계통 검사</p></td></tr>
                       <tr><th class="detail-exam-name" scope="row" data-exam-name="심전도검사">심전도검사</th><td class="detail-exam-content"><span data-exam-description="ecg"></span></td></tr>
                       <tr><th class="detail-exam-name" scope="row" data-exam-name="안압·안저검사">안압·안저검사</th><td class="detail-exam-content"><span data-exam-description="eye"></span></td></tr>
                       <tr><td class="detail-exam-item" colspan="2" data-exam-name="흉부 X선검사"><span>흉부 X선검사</span><span data-national-xray-note></span></td></tr>
                       <tr><th class="detail-exam-name" scope="row" data-exam-name="상복부 초음파">상복부 초음파</th><td class="detail-exam-content"><span data-exam-description="upper"></span></td></tr>
+                      <tr><td class="detail-exam-item" colspan="2" data-exam-name="갑상선 초음파">갑상선 초음파</td></tr>
+                      <tr><td class="detail-exam-item" colspan="2" data-exam-name="하복부 초음파 (남 : 전립선, 여 : 자궁・난소・방광)">하복부 초음파 (남 : 전립선, 여 : 자궁・난소・방광)</td></tr>
                       <tr><td class="detail-exam-item" colspan="2" data-exam-name="경동맥 초음파">경동맥 초음파</td></tr>
                       <tr><td class="detail-exam-item" colspan="2" data-exam-name="뇌 MRI (뇌조직) (Full 스캔)">뇌 MRI (뇌조직) (Full 스캔)</td></tr>
                       <tr><td class="detail-exam-item" colspan="2" data-exam-name="뇌 MRA (뇌혈관)">뇌 MRA (뇌혈관)</td></tr>
-                                          <tr><th class="detail-exam-name" scope="row" data-exam-name="국가검진 대상자">국가검진 대상자</th><td class="detail-exam-content"><span data-national-exam-contents></span></td></tr>
+                      <tr><th class="detail-exam-name" scope="row" data-exam-name="국가검진 대상자">국가검진 대상자</th><td class="detail-exam-content"><span data-national-exam-contents></span></td></tr>
                     </tbody>
                     <tbody>
-                      <tr><th class="detail-group-heading" scope="rowgroup" rowspan="3">선택검사<strong class="detail-choice-count">선택 1가지</strong></th><td class="detail-exam-item" colspan="2">가스트로패널 (혈액검사)</td></tr>
+                      <tr><th class="detail-group-heading" scope="rowgroup" rowspan="3">선택검사<strong class="detail-choice-count">선택 1가지</strong></th><td class="detail-exam-item" colspan="2">가스트로패널(혈액검사)</td></tr>
                       <tr><td class="detail-exam-item endoscopy-option" colspan="2">위내시경(일반)</td></tr>
                       <tr><td class="detail-exam-item endoscopy-option" colspan="2">위내시경(수면)</td></tr>
-                    </tbody>
-                    <tbody>
-                      <tr><th class="detail-group-heading" scope="rowgroup" rowspan="3">선택검사<strong class="detail-choice-count">선택 1가지</strong></th><td class="detail-exam-item" colspan="2">갑상선 초음파</td></tr>
-                      <tr><td class="detail-exam-item" colspan="2">전립선 초음파 (남)</td></tr>
-                      <tr><td class="detail-exam-item" colspan="2">자궁 초음파 (여)</td></tr>
                     </tbody>
                     </table>
                   </div>

@@ -3,172 +3,25 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>래피젠 헬스케어 | 관리자 대시보드</title>
-    <link rel="icon" type="image/png" sizes="32x32" href="../img/favicon.png">
-    <link rel="apple-touch-icon" sizes="180x180" href="img/favicon.png">
-    <script src="https://cdn.tailwindcss.com"></script>
-    
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
-    <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
-    <script src="https://npmcdn.com/flatpickr/dist/l10n/ko.js"></script>
-
-    <link rel="stylesheet" href="reservation-table.css?v=20261117-2">
-
+    <meta name="robots" content="noindex, nofollow">
+    <meta http-equiv="refresh" content="0;url=http://reservation.rapigenhc.com/backoffice/index.html">
+    <link rel="canonical" href="http://reservation.rapigenhc.com/backoffice/index.html">
+    <title>예약 관리 | 래피젠헬스케어</title>
     <style>
-        body { -webkit-tap-highlight-color: transparent; font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif; }
-        .no-scrollbar::-webkit-scrollbar { display: none; }
-        
-        .source-dangn { background-color: #FFF7ED; color: #F27405; border: 1px solid #FFEDD5; }
-        .source-naver { background-color: #F0FDF4; color: #16A34A; border: 1px solid #DCFCE7; }
-        .source-google { background-color: #faf0fd; color: #6b16a3; border: 1px solid #f0dcfc; }
-        .source-homepage { background-color: #EFF6FF; color: #2563EB; border: 1px solid #DBEAFE; }
-        .source-qr { background-color: #EFF6FF; color: rgb(150, 1, 176); border: 1px solid #ffeefb; }
-        .source-direct { background-color: #F9FAFB; color: #6B7280; border: 1px solid #F3F4F6; }
-
-        .status-summary[aria-pressed="true"] { outline: 2px solid #374151; outline-offset: 2px; }
-
-        select {
-            appearance: none;
-            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%236B7280'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'%3E%3C/path%3E%3C/svg%3E");
-            background-repeat: no-repeat;
-            background-position: right 0.75rem center;
-            background-size: 1rem;
-        }
+        body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #f9fafb; color: #111827; font-family: -apple-system, BlinkMacSystemFont, sans-serif; }
+        main { max-width: 400px; margin: 24px; padding: 40px; border: 1px solid #e5e7eb; border-radius: 24px; background: white; text-align: center; }
+        h1 { font-size: 22px; }
+        p { color: #6b7280; line-height: 1.7; }
+        a { display: inline-block; padding: 12px 20px; border-radius: 12px; background: #111827; color: white; text-decoration: none; }
+        a:focus-visible { outline: 3px solid #f27405; outline-offset: 4px; }
     </style>
+    <script type="module" src="portal.js?v=20261210-1"></script>
 </head>
-<body class="bg-[#F9FAFB] text-gray-900 antialiased">
-
-    <div id="login-screen" class="min-h-screen flex items-center justify-center p-6 transition-all duration-500">
-        <div class="bg-white p-8 md:p-10 rounded-[2.5rem] shadow-[0_20px_50px_rgba(0,0,0,0.05)] max-w-sm w-full border border-gray-50 text-center">
-            <div class="inline-block p-4 bg-orange-50 rounded-3xl mb-4">
-                <img src="../img/logo.png" class="w-32" alt="래피젠">
-            </div>
-            <h1 class="text-[24px] font-black tracking-tight mb-8">관리자 시스템</h1>
-            <div class="space-y-3">
-                <input type="email" id="adminId" class="w-full px-6 py-4 bg-gray-50 border-none rounded-2xl text-[15px] font-bold focus:ring-2 focus:ring-[#F27405] outline-none transition-all" placeholder="ID (Email)">
-                <input type="password" id="adminPw" class="w-full px-6 py-4 bg-gray-50 border-none rounded-2xl text-[15px] font-bold focus:ring-2 focus:ring-[#F27405] outline-none transition-all" placeholder="Password">
-                <button id="loginBtn" class="w-full bg-gray-900 text-white font-black py-5 rounded-2xl hover:bg-black active:scale-95 transition-all shadow-lg mt-4">보안 접속</button>
-            </div>
-        </div>
-    </div>
-
-    <div id="dashboard-screen" class="hidden min-h-screen flex-col max-w-8xl mx-auto p-4 md:p-6">
-        <header class="bg-white/90 backdrop-blur-md sticky top-0 md:top-6 z-40 border border-gray-100 px-6 py-4 rounded-[1.5rem] md:rounded-[2rem] flex flex-wrap justify-between items-center shadow-sm gap-4">
-            <div class="flex items-center gap-4">
-                <h1 class="text-[20px] font-black tracking-tight">RPHC 시스템</h1>
-                <span id="roleTag" class="bg-orange-50 text-[#F27405] text-[10px] font-black px-2.5 py-1 rounded-md uppercase tracking-widest">Guest</span>
-            </div>
-            <nav class="flex items-center gap-2 bg-gray-50 p-1 rounded-xl">
-                <a href="index.html" class="px-5 py-2 rounded-lg bg-white shadow-sm text-[13px] font-black text-[#F27405] transition-all">예약 리스트</a>
-                <a href="report.html" class="px-5 py-2 rounded-lg text-[13px] font-bold text-gray-500 hover:text-gray-900 hover:bg-white/50 transition-all">통계 대시보드</a>
-            </nav>
-            <button id="logoutBtn" class="bg-gray-50 text-gray-500 px-4 py-2 rounded-xl text-[13px] font-bold hover:bg-red-50 hover:text-red-500 transition-all">로그아웃</button>
-        </header>
-
-        <main class="flex-1 mt-8">
-            <div class="flex flex-col gap-4 mb-6 bg-white p-5 rounded-[1.5rem] border border-gray-100 shadow-sm">
-                <div class="flex flex-wrap items-center gap-3">
-                    
-                    <div class="flex items-center gap-1 bg-gray-50 p-1.5 rounded-xl border border-gray-100">
-                        <button type="button" class="date-quick-btn text-[12px] font-black px-3 py-1.5 rounded-lg bg-white text-[#F27405] shadow-sm transition-all" data-range="all">기간 전체</button>
-                        <button type="button" class="date-quick-btn text-[12px] font-bold px-3 py-1.5 rounded-lg text-gray-500 hover:text-gray-900 hover:bg-white shadow-sm transition-all" data-range="day">일별</button>
-                        <button type="button" class="date-quick-btn text-[12px] font-bold px-3 py-1.5 rounded-lg text-gray-500 hover:text-gray-900 hover:bg-white shadow-sm transition-all" data-range="week">주간</button>
-                        <button type="button" class="date-quick-btn text-[12px] font-bold px-3 py-1.5 rounded-lg text-gray-500 hover:text-gray-900 hover:bg-white shadow-sm transition-all" data-range="month">월간</button>
-                    </div>
-
-                    <div class="relative flex items-center bg-white border border-gray-200 rounded-xl px-4 py-2 shadow-sm w-full md:w-[240px] cursor-pointer hover:border-[#F27405] transition-colors group">
-                        <svg class="w-4 h-4 text-gray-400 group-hover:text-[#F27405] transition-colors mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
-                        <input type="text" id="dateRangeDisplay" class="w-full bg-transparent border-none outline-none text-[13px] font-bold text-gray-700 cursor-pointer placeholder-gray-400" placeholder="기간 전체" readonly>
-                        <input type="hidden" id="filterStartDate">
-                        <input type="hidden" id="filterEndDate">
-                    </div>
-                    
-                    <select id="filterStatus" class="text-[13px] font-bold px-4 py-2 bg-gray-50 border-none rounded-xl focus:ring-2 focus:ring-[#F27405] outline-none min-w-[120px]">
-                        <option value="전체">전체 상태</option>
-                        <option value="대기중" selected>대기중</option>
-                        <option value="고민중">고민중</option>
-                        <option value="부재">부재</option>
-                        <option value="확정">확정</option>
-                        <option value="미응답">미응답</option>
-                        <option value="취소합계">취소합계</option>
-                        <option value="본인취소">본인취소</option>
-                        <option value="예약중복취소">예약중복취소</option>
-                        <option value="기타취소">기타취소</option>
-                    </select>
-
-                    <div class="flex-1 min-w-[200px] relative">
-                        <input type="text" id="searchTerm" class="w-full text-[13px] font-bold px-4 py-2 bg-gray-50 border-none rounded-xl focus:ring-2 focus:ring-[#F27405] outline-none" placeholder="이름 또는 연락처 검색">
-                    </div>
-
-                    <button id="filterSearchBtn" class="bg-gray-900 text-white px-6 py-2 rounded-xl text-[13px] font-black hover:bg-black active:scale-95 transition-all">조건 조회</button>
-                </div>
-            </div>
-
-            <div class="grid grid-cols-2 md:grid-cols-4 xl:grid-cols-7 gap-3 mb-6" role="group" aria-label="처리 상태별 조회">
-                <button type="button" data-status="전체" aria-pressed="false" class="status-summary bg-white p-4 rounded-[1.5rem] border border-gray-100 shadow-sm flex flex-col items-center justify-center transition-all hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-purple-500">
-                    <span class="text-[12px] font-black text-gray-500 mb-1">기간 내 전체</span>
-                    <span class="text-2xl font-black text-gray-900" id="count-total">0</span>
-                </button>
-                <button type="button" data-status="대기중" aria-pressed="true" class="status-summary bg-white p-4 rounded-[1.5rem] border border-orange-100 shadow-sm flex flex-col items-center justify-center transition-all hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-purple-500">
-                    <span class="text-[12px] font-black text-[#F27405] mb-1">대기중</span>
-                    <span class="text-2xl font-black text-gray-900" id="count-waiting">0</span>
-                </button>
-                <button type="button" data-status="고민중" aria-pressed="false" class="status-summary bg-white p-4 rounded-[1.5rem] border border-purple-100 shadow-sm flex flex-col items-center justify-center transition-all hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-purple-500">
-                    <span class="text-[12px] font-black text-purple-700 mb-1">고민중</span>
-                    <span class="text-2xl font-black text-gray-900" id="count-considering">0</span>
-                </button>
-                <button type="button" data-status="부재" aria-pressed="false" class="status-summary bg-white p-4 rounded-[1.5rem] border border-blue-100 shadow-sm flex flex-col items-center justify-center transition-all hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-purple-500">
-                    <span class="text-[12px] font-black text-blue-700 mb-1">부재</span>
-                    <span class="text-2xl font-black text-gray-900" id="count-absent">0</span>
-                </button>
-                <button type="button" data-status="확정" aria-pressed="false" class="status-summary bg-white p-4 rounded-[1.5rem] border border-green-100 shadow-sm flex flex-col items-center justify-center transition-all hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-purple-500">
-                    <span class="text-[12px] font-black text-green-600 mb-1">확정</span>
-                    <span class="text-2xl font-black text-gray-900" id="count-confirmed">0</span>
-                </button>
-                <button type="button" data-status="미응답" aria-pressed="false" class="status-summary bg-white p-4 rounded-[1.5rem] border border-red-100 shadow-sm flex flex-col items-center justify-center transition-all hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-purple-500">
-                    <span class="text-[12px] font-black text-red-500 mb-1">미응답</span>
-                    <span class="text-2xl font-black text-gray-900" id="count-noresponse">0</span>
-                </button>
-                <button type="button" data-status="취소합계" aria-pressed="false" class="status-summary bg-white p-4 rounded-[1.5rem] border border-gray-200 shadow-sm flex flex-col items-center justify-center transition-all hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-purple-500">
-                    <span class="text-[12px] font-black text-gray-500 mb-1">취소합계</span>
-                    <span class="text-2xl font-black text-gray-900" id="count-cancel">0</span>
-                </button>
-            </div>
-            <p id="list-result-count" class="text-[13px] font-bold text-gray-500 mb-3" aria-live="polite"></p>
-
-            <div class="bg-white rounded-[2rem] shadow-[0_10px_40px_rgba(0,0,0,0.03)] border border-gray-50 overflow-hidden">
-                <div class="overflow-x-auto no-scrollbar">
-                    <table class="reservation-history-table w-full text-left border-collapse min-w-[1000px]">
-                        <caption class="reservation-table-caption"><div><strong>예약 리스트</strong><span><b>(변경)</b> 직전 신청과 달라진 값 &nbsp; <i>—</i> 변경 없음</span></div></caption>
-                        <thead>
-                            <tr class="bg-gray-50/50 border-b border-gray-50 text-gray-400">
-                                <th class="px-8 py-5 text-[11px] font-black uppercase tracking-widest">신청일시</th>
-                                <th class="px-6 py-5 text-[11px] font-black uppercase tracking-widest">이름</th>
-                                <th class="px-6 py-5 text-[11px] font-black uppercase tracking-widest text-center">연락처</th>
-                                <th class="px-6 py-5 text-[11px] font-black uppercase tracking-widest">선택 패키지</th>
-                                <th class="px-6 py-5 text-[11px] font-black uppercase tracking-widest text-center">예약페이지</th>
-                                <th class="px-6 py-5 text-[11px] font-black uppercase tracking-widest text-center">유입 채널</th>
-                                <th class="px-6 py-5 text-[11px] font-black uppercase tracking-widest text-center">매체(Medium)</th>
-                                <th class="px-6 py-5 text-[11px] font-black uppercase tracking-widest text-center">처리 상태</th>
-                            </tr>
-                        </thead>
-                        <tbody id="reservation-list" class="divide-y divide-gray-50 font-medium">
-                        </tbody>
-                    </table>
-                </div>
-            </div>
-
-            <div id="paginationContainer" class="flex justify-center items-center gap-2 mt-10 mb-20">
-                <button id="prevBlockBtn" class="w-10 h-10 flex items-center justify-center bg-white rounded-xl border border-gray-100 shadow-sm disabled:opacity-30 hover:bg-gray-50 transition-all">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7"></path></svg>
-                </button>
-                <div id="pageNumbers" class="flex gap-1.5 overflow-x-auto no-scrollbar px-1"></div>
-                <button id="nextBlockBtn" class="w-10 h-10 flex items-center justify-center bg-white rounded-xl border border-gray-100 shadow-sm disabled:opacity-30 hover:bg-gray-50 transition-all">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"></path></svg>
-                </button>
-            </div>
-        </main>
-    </div>
-    <script type="module" src="admin.js?v=20261127-1"></script>
+<body>
+    <main>
+        <h1>관리자 페이지로 이동 중입니다</h1>
+        <p>관리자 계정과 예약 정보는 통합 관리자 페이지에서 관리합니다.</p>
+        <a href="http://reservation.rapigenhc.com/backoffice/index.html">관리자 페이지 열기</a>
+    </main>
 </body>
 </html>

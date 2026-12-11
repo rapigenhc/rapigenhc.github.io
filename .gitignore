@@ -3,3 +3,7 @@
 /backup/index.html
 /backup/main_v3.html
 /ttest.html
+
+# Retired pages: keep local source files out of deployments.
+/vaccination.html
+/hairloss.html

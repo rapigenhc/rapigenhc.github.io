@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>종합건강검진 프로그램 | 래피젠헬스케어</title>
+    <meta
+      name="description"
+      content="2026년 개인종합건강검진, 2027년 개인종합건강검진과 특화정밀검진을 비교하고 나에게 맞는 프로그램을 선택하세요."
+    />
+    <link rel="icon" type="image/png" href="img/favicon.png" />
+    <script src="./attribution.js?v=20261117-2"></script>
+    <script type="module" src="./ga_tracking.js?v=20261117-2"></script>
+    <link rel="stylesheet" href="sections/site-header.css?v=20261124" />
+    <script src="sections/site-header.js?v=20261124" defer></script>
+    <style>
+      :root {
+        --brand: #ff641f;
+        --ink: #303030;
+      }
+      .theme-red {
+        --theme-color: #ef4444;
+        --theme-bg: #fef2f2;
+      }
+      .theme-orange {
+        --theme-color: #f97316;
+        --theme-bg: #fff7ed;
+      }
+      .theme-orange-deep {
+        --theme-color: #c2410c;
+        --theme-bg: #fff3e8;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        color: var(--ink);
+        background: #fff;
+        font-family:
+          Pretendard,
+          -apple-system,
+          BlinkMacSystemFont,
+          "Segoe UI",
+          sans-serif;
+        line-height: 1.65;
+        letter-spacing: -0.025em;
+        word-break: keep-all;
+        -webkit-font-smoothing: antialiased;
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+      button {
+        font: inherit;
+      }
+      :focus-visible {
+        outline: 3px solid var(--brand);
+        outline-offset: 6px;
+      }
+      .program-home {
+        width: min(calc(100% - 40px), 1100px);
+        min-height: 0;
+        margin-inline: auto;
+        padding-block: 112px 80px;
+      }
+      .program-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 32px repeat(2, minmax(0, 1fr));
+        gap: 24px;
+      }
+      #program-2026 {
+        grid-column: 1;
+      }
+      #program-2027-personal {
+        grid-column: 3;
+      }
+      #program-2027-special {
+        grid-column: 4;
+      }
+      .program-card {
+        position: relative;
+        display: flex;
+        min-width: 0;
+        min-height: 360px;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 42px 20px;
+        border: 2px solid var(--theme-color);
+        border-radius: 22px;
+        background: var(--theme-bg);
+        box-shadow: 0 4px 24px rgba(48, 48, 48, 0.06);
+        text-align: center;
+        transition:
+          transform 180ms ease,
+          box-shadow 180ms ease;
+      }
+      .program-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 12px 32px rgba(48, 48, 48, 0.1);
+      }
+      .program-icon {
+        width: 44px;
+        height: 44px;
+        margin-bottom: 25px;
+        color: var(--theme-color);
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.6;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .program-card h2 {
+        margin: 0;
+        font-size: clamp(21px, 2.1vw, 26px);
+        font-weight: 850;
+        line-height: 1.4;
+        letter-spacing: -0.05em;
+      }
+      .program-card h2 span {
+        display: block;
+        color: var(--theme-color);
+      }
+      .program-card h2::after {
+        display: block;
+        width: 48px;
+        height: 5px;
+        margin: 22px auto 26px;
+        border-radius: 3px;
+        background: var(--theme-color);
+        content: "";
+      }
+      .program-description {
+        margin: 0;
+        font-size: 15px;
+        line-height: 1.7;
+      }
+      .event-bubble {
+        position: absolute;
+        top: 0;
+        left: 50%;
+        margin-top: -20px;
+        width: max-content;
+        padding: 14px 34px;
+        border: 2px solid var(--brand);
+        border-radius: 24px;
+        background: #fff;
+        color: #dc4810;
+        font-size: 20px;
+        font-weight: 800;
+        line-height: 1.5;
+        transform: translate(-50%, -100%);
+        animation: ct-event-float 3s ease-in-out infinite;
+      }
+      .event-bubble::after {
+        position: absolute;
+        top: calc(100% - 8px);
+        left: calc(50% - 10px);
+        width: 18px;
+        height: 18px;
+        border-right: 2px solid var(--brand);
+        border-bottom: 2px solid var(--brand);
+        background: #fff;
+        content: "";
+        transform: rotate(45deg);
+      }
+      @keyframes ct-event-float {
+        0%,
+        100% {
+          transform: translate(-50%, -100%);
+        }
+        50% {
+          transform: translate(-50%, calc(-100% - 6px));
+        }
+      }
+      .program-home-footer {
+        padding: 28px 20px;
+        border-top: 1px solid #e9e9e9;
+        color: #767676;
+        font-size: 13px;
+        text-align: center;
+      }
+      .program-home-footer p {
+        margin: 0;
+      }
+      .program-home-footer strong {
+        color: #4b4b4b;
+        font-weight: 700;
+      }
+      .program-home-footer a {
+        text-decoration: underline;
+        text-underline-offset: 3px;
+      }
+      @media (max-width: 960px) {
+        .program-home {
+          width: calc(100% - 32px);
+          padding-block: 108px 56px;
+        }
+        .program-grid {
+          grid-template-columns: 1fr;
+          max-width: 480px;
+          gap: 24px;
+          margin-inline: auto;
+        }
+        #program-2026 {
+          margin-bottom: 48px;
+        }
+        #program-2026,
+        #program-2027-personal,
+        #program-2027-special {
+          grid-column: 1;
+        }
+        .program-card {
+          min-height: 300px;
+          padding: 36px 20px;
+        }
+        .program-card h2 {
+          font-size: 25px;
+        }
+        .program-icon {
+          margin-bottom: 18px;
+        }
+        .program-card h2::after {
+          margin-block: 18px 22px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .program-card {
+          transition: none;
+        }
+        .event-bubble {
+          animation: none;
+        }
+      }
+    </style>
+    <link rel="stylesheet" href="sections/site-hero.css?v=20261211-2" />
+    <script src="sections/site-hero.js?v=20261211-2" defer></script>
+  </head>
+  <body data-page-name="program_home.html">
+    <header class="shared-header" id="site-header" data-header-menu="shared">
+      <div class="header-inner">
+        <a class="logo" href="index.html" aria-label="래피젠헬스케어 처음으로">
+          <span class="logo-mark"><img src="img/favicon.png" alt="" /></span>
+          <span
+            ><span class="logo-prefix">(재)한국산업의학연구소 </span
+            >래피젠헬스케어의원</span
+          >
+        </a>
+        <nav class="nav" id="primary-nav" aria-label="주요 메뉴">
+          <a href="national.html">국가검진</a>
+          <a href="program_home.html" aria-current="page">종합검진</a>
+          <a href="ambulatorycare.html">외래진료</a>
+          <a href="caution.html">검진주의사항</a>
+          <a href="2027program.html#interior">장비시설</a>
+          <a href="2027program.html#location">오시는 길</a>
+          <a class="header-cta" href="2027program.html#booking">예약신청</a>
+        </nav>
+        <button
+          class="menu-button"
+          id="menu-button"
+          type="button"
+          aria-expanded="false"
+          aria-controls="primary-nav"
+          aria-label="메뉴 열기"
+        >
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </header>
+    <main id="top">
+      <section class="hero site-hero" id="hero" data-site-hero="shared" data-shared-hero="program_home.html" aria-labelledby="hero-title">
+        <div class="site-hero__content"><div class="site-hero__copy"><p class="site-hero__label">HEALTH CHECKUP PROGRAM</p>
+          <h1 class="site-hero__title" id="hero-title">나에게 맞는 건강검진을<br />더 쉽고 편리하게 선택해 보세요.</h1>
+          <p class="site-hero__lead">연도와 검진 목적에 맞는 프로그램을 확인하세요.</p></div></div>
+      </section>
+      <div class="program-home">
+      <div class="program-grid" aria-label="종합건강검진 프로그램 선택">
+        <a
+          class="program-card theme-red"
+          id="program-2026"
+          href="2026program.html"
+          aria-describedby="ct-event-home program-2026-description"
+        >
+          <span class="event-bubble" id="ct-event-home"
+            >CT추가 이벤트 <small>(~12월 검진시)</small></span
+          >
+          <svg class="program-icon" viewBox="0 0 48 48" aria-hidden="true">
+            <path
+              d="M10 6v10a10 10 0 0 0 20 0V6M10 6h5M25 6h5M20 26v8a9 9 0 0 0 18 0v-6"
+            />
+            <circle cx="38" cy="24" r="4" />
+          </svg>
+          <h2><span>2026년</span>개인종합건강검진</h2>
+          <p class="program-description" id="program-2026-description">
+            내게 맞는 검진 패키지와<br />CT 추가 이벤트를 확인하세요.
+          </p>
+        </a>
+        <a
+          class="program-card theme-orange"
+          id="program-2027-personal"
+          href="2027program.html#program-personal"
+        >
+          <svg class="program-icon" viewBox="0 0 48 48" aria-hidden="true">
+            <path
+              d="M16 8h-5v34h26V8h-5M18 5h12v8H18zM17 23h14M17 29h14M17 35h9"
+            />
+          </svg>
+          <h2><span>2027년</span>개인종합건강검진</h2>
+          <p class="program-description">
+            클래식부터 프레스티지까지<br />검사 항목과 비용을 비교해 보세요.
+          </p>
+        </a>
+        <a
+          class="program-card theme-orange-deep"
+          id="program-2027-special"
+          href="2027program.html#program-special"
+        >
+          <svg class="program-icon" viewBox="0 0 48 48" aria-hidden="true">
+            <circle cx="24" cy="20" r="17" />
+            <circle cx="24" cy="20" r="12" />
+            <path d="M11 30h26M17 30l-3 11h20l-3-11M20 35h8M11 43h26" />
+          </svg>
+          <h2><span>2027년</span>특화정밀검진</h2>
+          <p class="program-description">
+            소화기·심혈관·뇌혈관 중심의<br />정밀검진을 확인하세요.
+          </p>
+        </a>
+      </div>
+      </div>
+    </main>
+    <footer class="program-home-footer">
+      <p><strong>재단법인 한국산업의학연구소 래피젠헬스케어의원</strong></p>
+      <p>
+        서울특별시 금천구 가산디지털2로 135, 가산어반워크 1차 2층 ·
+        <a href="tel:1544-5189">1544-5189</a>
+      </p>
+    </footer>
+  </body>
+</html>

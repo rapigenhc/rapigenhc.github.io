@@ -730,8 +730,9 @@
         z-index: 50;
         top: 0;
         width: 100%;
-        border-bottom: 1px solid rgba(255, 255, 255, 0.16);
-        color: #fff;
+        border-bottom: 1px solid var(--line);
+        background: rgba(255, 255, 255, 0.94);
+        color: var(--ink);
         transition: 0.25s;
       }
       .site-header.scrolled {
@@ -803,59 +804,81 @@
       }
       .hero {
         position: relative;
-        min-height: 360px;
+        min-height: clamp(540px, 46vw, 680px);
         display: grid;
-        align-items: end;
+        align-items: center;
         overflow: hidden;
+        background: #594c42;
         color: #fff;
       }
-      .hero-media,
+      .hero-slides {
+        position: absolute;
+        inset: 0;
+        overflow: hidden;
+      }
       .hero-shade {
         position: absolute;
         inset: 0;
+        background: rgba(52, 45, 41, 0.6);
+        pointer-events: none;
       }
       .hero-media {
+        position: absolute;
+        inset: 0;
         height: 100%;
         object-fit: cover;
         object-position: 55% center;
+        opacity: 0;
+        transform: scale(1.05);
+        animation: hero-crossfade 9.6s ease-in-out infinite;
+        will-change: opacity, transform;
       }
-      .hero-shade {
-        background: linear-gradient(
-            90deg,
-            rgba(80, 67, 48, 0.8),
-            rgba(80, 67, 48, 0.45) 60%,
-            rgba(80, 67, 48, 0)
-          );
+      .hero-media:nth-child(1) { animation-delay: -1.2s; }
+      .hero-media:nth-child(2) { animation-delay: 2s; }
+      .hero-media:nth-child(3) { animation-delay: 5.2s; }
+      /* 전환·확대 복귀 1.2초 + 정지 2초, 00·01·02 순서로 반복합니다. */
+      @keyframes hero-crossfade {
+        0% { opacity: 0; transform: scale(1.05); }
+        12.5%, 33.333333% { opacity: 1; transform: scale(1); }
+        45.833333% { opacity: 0; transform: scale(1); }
+        100% { opacity: 0; transform: scale(1.05); }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .hero-media { animation: none; opacity: 0; transform: none; }
+        .hero-media:first-child { opacity: 1; }
       }
       .hero-content {
         position: relative;
         z-index: 1;
-        padding-block: 160px 78px;
+        padding-block: 120px 84px;
       }
       .hero-copy {
-        max-width: 680px;
+        max-width: 560px;
+        margin-inline: auto;
+        text-align: center;
       }
       .hero-label {
-        margin: 0 0 22px;
-        color: var(--brand-soft);
-        font-size: 15px;
+        margin: 0 0 16px;
+        color: #fff;
+        font-size: 9.6px;
         font-weight: 800;
         letter-spacing: 0.1em;
       }
       .hero h1 {
         margin: 0;
-        font-size: 36px;
         font-weight: 900;
-        line-height: 1.4;
-        text-shadow: 0 2px 18px rgba(48, 48, 48, 0.22);
-        font-size: clamp(44px, 7vw, 76px);
+        line-height: 1.25;
+        text-shadow: 0 2px 12px rgba(0, 0, 0, 0.16);
+        font-size: clamp(28.8px, 3.36vw, 43.2px);
         letter-spacing: -0.06em;
       }
       .hero-lead {
-        max-width: 590px;
-        margin: 25px 0 25px;
-        color: rgba(255, 255, 255, 0.8);
-        font-size: clamp(18px, 2.2vw, 22px);
+        max-width: 420px;
+        margin: 16px auto 22px;
+        color: #fff;
+        font-size: 12.8px;
+        line-height: 1.6;
+        text-shadow: 0 1px 4px rgba(0, 0, 0, 0.16);
       }
       .hero-points {
         display: flex;
@@ -877,8 +900,31 @@
       .hero-actions {
         display: flex;
         flex-wrap: wrap;
-        gap: 12px;
-        padding-bottom: 10px;
+        justify-content: center;
+        gap: 10px;
+      }
+      .hero-actions .button {
+        min-height: 48px;
+        padding-inline: 20px;
+        font-size: 12px;
+      }
+      .hero-actions .button.light {
+        border-color: rgba(255, 255, 255, 0.55);
+        background: rgba(255, 255, 255, 0.08);
+        color: #fff;
+      }
+      .hero-image-note {
+        position: absolute;
+        z-index: 1;
+        right: clamp(12px, 2.5vw, 32px);
+        bottom: 16px;
+        margin: 0;
+        color: rgba(255, 255, 255, 0.55);
+        font-size: 11px;
+        font-weight: 400;
+        line-height: 1.4;
+        letter-spacing: 0;
+        text-shadow: 0 1px 3px rgba(54, 46, 41, 0.3);
       }
       .hero-note {
         position: absolute;
@@ -1712,69 +1758,65 @@
           top: 68px;
         }
         .hero {
-          height: 50svh;
-          min-height: 0;
+          height: 56svh;
+          min-height: 400px;
         }
         .hero-media {
           object-position: 68% center;
           object-fit: cover;
         }
-        .hero-shade {
-          background: linear-gradient(
-            90deg,
-            rgba(80, 67, 48, 0.8),
-            rgba(80, 67, 48, 0.45) 60%,
-            rgba(80, 67, 48, 0)
-          );
-        }
         .hero-content {
-          display: flex;
+          display: block;
           width: min(calc(100% - 32px), var(--content));
-          height: 50%;
+          height: auto;
           min-height: 0;
-          align-items: flex-end;
-          margin: auto auto 0;
-          padding: 0 0 72px;
+          margin: 0 auto;
+          padding: 100px 0 72px;
         }
         .hero-copy {
           width: 100%;
+          max-width: 340px;
           align-self: flex-end;
         }
         .hero h1 {
-          font-size: 36px;
+          font-size: clamp(20.8px, 6.16vw, 25.6px);
           font-weight: 900;
-          line-height: 1.4;
-          text-shadow: 0 2px 18px rgba(48, 48, 48, 0.22);
+          line-height: 1.25;
+          text-shadow: 0 2px 12px rgba(0, 0, 0, 0.16);
         }
         .hero-label {
-          margin-bottom: 9px;
-          font-size: 11px;
+          margin-bottom: 8px;
+          font-size: 8px;
         }
         .hero-lead {
-          margin: 0 0 10px 0;
-          font-size: 18px;
+          max-width: 310px;
+          margin: 10px auto 16px;
+          font-size: 11.2px;
           font-weight: 600;
-          line-height: 1.8;
-          text-shadow: 0 1px 10px rgba(48, 48, 48, 0.18);
+          line-height: 1.6;
+          text-shadow: 0 1px 4px rgba(0, 0, 0, 0.16);
         }
         .hero-points {
           display: none;
         }
         .hero-actions {
-          position: absolute;
-          right: 0;
-          bottom: 10px;
-          left: 0;
-          display: grid;
-          grid-template-columns: repeat(2, minmax(0, 1fr));
-          gap: 10px;
+          position: static;
+          display: flex;
+          gap: 8px;
         }
         .hero-actions .button {
-          min-height: 50px;
+          flex: 1 1 0;
+          max-width: 180px;
+          min-height: 44px;
           min-width: 0;
-          padding: 0 10px;
-          font-size: 16px;
+          padding: 0 8px;
+          font-size: 11.2px;
           white-space: nowrap;
+        }
+        .hero-image-note {
+          right: 12px;
+          bottom: 8px;
+          font-size: 10px;
         }
         .review-card {
           min-height: 265px;
@@ -2133,6 +2175,41 @@
         margin: 12px 0 20px;
         color: var(--copy);
       }
+      .program-year-links {
+        display: grid;
+        min-width: 0;
+        gap: 24px;
+      }
+      .previous-program {
+        display: grid;
+        justify-items: center;
+        gap: 8px;
+      }
+      .previous-program-note {
+        position: relative;
+        display: grid;
+        width: 180px;
+        height: 44px;
+        place-items: center;
+        padding-bottom: 8px;
+        color: var(--brand-dark);
+        font-size: 14px;
+        font-weight: 800;
+        line-height: 1;
+      }
+      .previous-program-note svg {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+      }
+      .previous-program-button.button {
+        width: 100%;
+        padding: 14px 16px;
+        line-height: 1.5;
+        text-align: center;
+      }
       .october-event-options {
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -2314,6 +2391,7 @@
         padding-top: 60px;
         border-bottom: 1px solid var(--line);
       }
+      .program-tab-anchor { display: block; height: 0; }
       .compare-category-tabs button {
         position: relative;
         min-height: 72px;
@@ -2526,10 +2604,25 @@
       .compare-panel.is-single .compare-scroll-hint { display: none; }
       .booking-package-summary { font-weight: 800; }
       @media (max-width: 760px) {
-        .compare-category-tabs { margin-bottom: 22px; padding-top: 70px; }
+        .compare-category-tabs { margin-bottom: 22px; padding-top: 91px; }
         .compare-category-tabs button { min-height: 64px; padding-inline: 6px; }
         .compare-tab-bubble { padding: 9px 8px; font-size: 12px; }
         .compare-tab-bubble strong { display: block; }
+        #special-promo-note {
+          left: auto;
+          right: 0;
+          max-width: calc(100vw - 32px);
+          padding: 0.75em 0.667em;
+          border-radius: 1.167em;
+          font-size: 15.6px;
+          transform: translateY(0);
+          animation-name: special-promo-float-mobile;
+        }
+        #special-promo-note::after { border-width: 0.5833em; }
+        @keyframes special-promo-float-mobile {
+          0%, 100% { transform: translateY(0); }
+          50% { transform: translateY(-5px); }
+        }
         .compare-filters { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
         #compare-panel-special .compare-filters { grid-template-columns: 1fr 1fr; }
         #compare-panel-special .compare-filter:first-child { grid-column: 1 / -1; }
@@ -2790,9 +2883,9 @@
       .national-screening-note {
         display: block;
         margin: 8px 0 0;
-        color: #6b7280;
+        color: #999;
         font-size: 1rem;
-        font-weight: 300;
+        font-weight: 400;
         line-height: 1.7;
         word-break: keep-all;
       }
@@ -2899,6 +2992,8 @@
     </style>
     <link rel="stylesheet" href="sections/site-header.css?v=20261124" />
     <script src="sections/site-header.js?v=20261124" defer></script>
+    <link rel="stylesheet" href="sections/site-hero.css?v=20261211-2" />
+    <script src="sections/site-hero.js?v=20261211-2" defer></script>
   </head>
   <body data-page-name="2027program.html">
     <header class="site-header shared-header" id="site-header">
@@ -2909,7 +3004,7 @@
         </a>
         <nav class="nav" id="primary-nav" aria-label="주요 메뉴">
           <a href="national.html">국가검진</a>
-          <a aria-current="page" href="2027program.html">종합검진</a>
+          <a aria-current="page" href="program_home.html">종합검진</a>
           <a href="ambulatorycare.html">외래진료</a>
           <a href="caution.html">검진주의사항</a>
           <a href="#interior">장비시설</a>
@@ -2922,44 +3017,33 @@
       </div>
     </header>
     <main id="top">
-      <section class="hero" id="hero" aria-labelledby="hero-title">
-        <img
-          class="hero-media"
-          src="img/hero-concept-img.png"
-          alt="래피젠헬스케어 건강검진센터 내부"
-        />
-        <div class="hero-shade"></div>
-        <div class="shell hero-content">
-          <div class="hero-copy">
-            <p class="hero-label">2027.02.27까지 검진 시 할인 혜택</p>
-            <h1 id="hero-title">
-              내 몸을 위한<br />2027 맞춤형 종합검진
-            </h1>
-            <p class="hero-lead">증상과 연령, 가족력에 맞게 구성했습니다.</p>
-            <div class="hero-actions">
-              <a class="button brand" href="#packages"
-                >검진 패키지 보기</a
-              >
-              <a class="button light" href="#booking">예약 신청하기</a>
-            </div>
-          </div>
-        </div>
-        <aside class="hero-note" aria-label="빠른 연락처와 운영시간">
-          <div><small>검진 상담</small><strong>1544-5189</strong></div>
-          <div><small>월화목금</small><strong>07:00 – 16:00</strong></br><small>수,토요일</small><strong>07:00 – 12:00</strong></div>
-        </aside>
+      <section class="hero site-hero" id="hero" data-site-hero="shared" data-shared-hero="2027program.html" aria-labelledby="hero-title">
+        <div class="site-hero__content"><div class="site-hero__copy"><p class="site-hero__label">2027.02.27까지 검진 시 할인 혜택</p>
+      <h1 class="site-hero__title" id="hero-title">내 몸을 위한<br />2027 종합건강검진</h1>
+      <p class="site-hero__lead">연령, 가족력, 이전 검진 결과를 고려해 검사 항목과 비용을 비교해 보세요.</p></div></div>
       </section>
       <section class="october-event" id="discount-period" aria-labelledby="discount-period-title">
         <div class="shell october-event-layout">
           <div>
             <p class="eyebrow">2027 Checkup Program</p>
-            <h2 class="section-title" id="discount-period-title">2027년 2월 27일까지 검진 혜택</h2>
-            <p class="october-event-copy">개인종합검진 · 특화정밀검진<br />패키지별 정가, 할인율, 할인가를 안내합니다.</p>
+            <h2 class="section-title" id="discount-period-title"></h2>
+            <p class="october-event-copy">2027년 개인종합검진과 특화정밀검진의</br>기본 검사, 선택 검사, 추가 비용을 프로그램별로 확인하세요.</p>
           </div>
-          <div class="october-event-benefit">
-            <h3>2027.02.27까지 검진 시</h3>
-            <p>기간 한정 할인은 2027년 2월 27일까지 검진 시 적용됩니다.</p>
-            <p>예비부부(민트)는 별도 요금 및 주민 할인 기준을 확인해 주세요.</p>
+          <div class="program-year-links">
+            <div class="october-event-benefit">
+              <h3>신년맞이 최대 49% 할인</h3>
+              <p>2027년 2월 27일까지 검진일 기준 할인 적용</p>
+              <!-- <p>프로그램별 정상가와 기간 적용가는 아래 요금표에서 확인하실 수 있습니다.</p> -->
+            </div>
+            <div class="previous-program">
+              <span class="previous-program-note" id="ct-event-note">
+                <svg viewBox="0 0 180 44" fill="none" aria-hidden="true" focusable="false">
+                  <path d="M12 1H168Q179 1 179 12V25Q179 36 168 36H98L90 43L82 36H12Q1 36 1 25V12Q1 1 12 1Z" stroke="currentColor" stroke-width="1.5" />
+                </svg>
+                CT추가 이벤트 중
+              </span>
+              <a class="button brand previous-program-button" href="2026program.html" aria-describedby="ct-event-note">2026년 종합건강검진 프로그램 보기</a>
+            </div>
           </div>
         </div>
       </section>
@@ -3089,13 +3173,15 @@
             <h2 id="packages-title" class="package-heading font-black">나에게 맞는 검진을 비교해 보세요</h2>
             <p class="package-intro-note">카테고리와 패키지를 선택해 가격, 기본포함검사, 선택검사를 한눈에 확인하세요.</p>
           </div>
+          <span class="program-tab-anchor" id="program-personal" aria-hidden="true"></span>
+          <span class="program-tab-anchor" id="program-special" aria-hidden="true"></span>
           <div class="compare-category-tabs" role="tablist" aria-label="검진 카테고리">
             <button type="button" role="tab" id="compare-tab-personal" aria-controls="compare-panel-personal" aria-selected="true" tabindex="0">개인종합검진</button>
             <button type="button" role="tab" id="compare-tab-special" aria-controls="compare-panel-special" aria-selected="false" aria-labelledby="special-tab-label" aria-describedby="special-promo-note" tabindex="-1"><span class="compare-tab-bubble" id="special-promo-note"><span class="special-promo-services">소화기/심혈관/뇌혈관</span> <strong>30만원부터~</strong></span><span id="special-tab-label">특화정밀검진</span></button>
           </div>
             <section class="compare-panel" id="compare-panel-personal" role="tabpanel" aria-labelledby="compare-tab-personal" data-category="personal" data-filter="all">
               <div class="compare-filters" role="group" aria-label="개인종합검진 패키지 필터">
-                <button type="button" class="compare-filter is-active" data-package-filter="all" aria-pressed="true">전체</button>
+                <button type="button" class="compare-filter is-active" data-package-filter="all" aria-pressed="true">비교표</button>
 <button type="button" class="compare-filter" data-package-filter="classic" aria-pressed="false">클래식</button>
 <button type="button" class="compare-filter" data-package-filter="premium" aria-pressed="false">프리미엄</button>
 <button type="button" class="compare-filter" data-package-filter="prestige" aria-pressed="false">프레스티지</button>
@@ -3108,9 +3194,9 @@
                 <table class="comparison-table"><caption class="sr-only">개인종합검진 패키지별 가격, 기본포함검사 및 선택검사 비교</caption><thead><tr><th scope="col" class="compare-label">검진 프로그램</th><th scope="col" class="compare-package-heading theme-red" data-package="classic"><span>클래식</span></th><th scope="col" class="compare-package-heading theme-blue" data-package="premium"><span>프리미엄</span></th><th scope="col" class="compare-package-heading theme-purple" data-package="prestige"><span>프레스티지</span></th></tr></thead><tbody>
                     <tr><th scope="row" class="compare-label">패키지 특징</th><td class="theme-red " data-package="classic"><p class="compare-description">꼭 필요한 검사를 중심으로 실속 있는 종합검진을 원하시는 분을 위한 패키지</p></td><td class="theme-blue " data-package="premium"><p class="compare-description">초음파와 다양한 선택검사로 폭넓은 검진을 원하시는 분을 위한 패키지</p></td><td class="theme-purple " data-package="prestige"><p class="compare-description">MRI와 항산화/산화 스트레스 검사를 포함한 정밀검진을 원하시는 분을 위한 패키지</p></td></tr>
                     <tr><th scope="row" class="compare-label">정가</th><td class="theme-red compare-regular" data-package="classic"><del>270,000원</del></td><td class="theme-blue compare-regular" data-package="premium"><del>770,000원</del></td><td class="theme-purple compare-regular" data-package="prestige"><del>1,570,000원</del></td></tr>
-                    <tr><th scope="row" class="compare-label">할인율</th><td class="theme-red " data-package="classic"><span class="compare-discount">25%</span></td><td class="theme-blue " data-package="premium"><span class="compare-discount">35%</span></td><td class="theme-purple " data-package="prestige"><span class="compare-discount">49%</span></td></tr>
-                    <tr class="compare-sale-row"><th scope="row" class="compare-label">할인가</th><td class="theme-red " data-package="classic"><strong class="compare-sale">200,000<span>원</span></strong></td><td class="theme-blue " data-package="premium"><strong class="compare-sale">500,000<span>원</span></strong></td><td class="theme-purple " data-package="prestige"><strong class="compare-sale">800,000<span>원</span></strong></td></tr>
-                    <tr class="compare-basic-row" data-basic-comparison="personal"><th scope="rowgroup" class="compare-label" rowspan="7">기본포함검사</th><td class="theme-red compare-basic-cell" data-package="classic" rowspan="7"><ul class="compare-included-list"><li data-included-exam="기초검사"><span>기초검사</span></li><li data-included-exam="혈액검사"><span>혈액검사</span></li><li data-included-exam="소변검사"><span>소변검사</span></li><li data-included-exam="심전도검사"><span>심전도검사</span><span data-exam-description="ecg"></span></li><li data-included-exam="흉부 X선검사"><span>흉부 X선검사</span><span data-national-xray-note></span></li><li data-included-exam="상복부 초음파"><span>상복부 초음파</span><span data-exam-description="upper"></span></li><li data-included-exam="국가검진 대상자"><span>국가검진 대상자</span><span data-national-exam-contents></span></li></ul><p class="exam-caution">※ 클래식은 안압·안저검사가 포함되지 않습니다.</p></td><td class="theme-blue compare-basic-cell" data-package="premium"><ul class="compare-included-list"><li data-included-exam="기초검사"><span>기초검사</span></li><li data-included-exam="혈액검사"><span>혈액검사</span></li><li data-included-exam="소변검사"><span>소변검사</span></li><li data-included-exam="심전도검사"><span>심전도검사</span><span data-exam-description="ecg"></span></li><li data-included-exam="흉부 X선검사"><span>흉부 X선검사</span><span data-national-xray-note></span></li><li data-included-exam="상복부 초음파"><span>상복부 초음파</span><span data-exam-description="upper"></span></li><li data-included-exam="국가검진 대상자"><span>국가검진 대상자</span><span data-national-exam-contents></span></li></ul></td><td class="theme-purple compare-basic-cell" data-package="prestige"><ul class="compare-included-list"><li data-included-exam="기초검사"><span>기초검사</span></li><li data-included-exam="혈액검사"><span>혈액검사</span></li><li data-included-exam="소변검사"><span>소변검사</span></li><li data-included-exam="심전도검사"><span>심전도검사</span><span data-exam-description="ecg"></span></li><li data-included-exam="흉부 X선검사"><span>흉부 X선검사</span><span data-national-xray-note></span></li><li data-included-exam="상복부 초음파"><span>상복부 초음파</span><span data-exam-description="upper"></span></li><li data-included-exam="국가검진 대상자"><span>국가검진 대상자</span><span data-national-exam-contents></span></li></ul></td></tr>
+                    <tr><th scope="row" class="compare-label">1~2월 할인율</th><td class="theme-red " data-package="classic"><span class="compare-discount">25%</span></td><td class="theme-blue " data-package="premium"><span class="compare-discount">35%</span></td><td class="theme-purple " data-package="prestige"><span class="compare-discount">49%</span></td></tr>
+                    <tr class="compare-sale-row"><th scope="row" class="compare-label">1~2월 할인가</th><td class="theme-red " data-package="classic"><strong class="compare-sale">200,000<span>원</span></strong></td><td class="theme-blue " data-package="premium"><strong class="compare-sale">500,000<span>원</span></strong></td><td class="theme-purple " data-package="prestige"><strong class="compare-sale">800,000<span>원</span></strong></td></tr>
+                    <tr class="compare-basic-row" data-basic-comparison="personal"><th scope="rowgroup" class="compare-label" rowspan="7">기본포함검사</th><td class="theme-red compare-basic-cell" data-package="classic" rowspan="7"><ul class="compare-included-list"><li data-included-exam="기초검사"><span>기초검사</span></li><li data-included-exam="혈액검사"><span>혈액검사</span></li><li data-included-exam="소변검사"><span>소변검사</span></li><li data-included-exam="심전도검사"><span>심전도검사</span><span data-exam-description="ecg"></span></li><li data-included-exam="흉부 X선검사"><span>흉부 X선검사</span><span data-national-xray-note></span></li><li data-included-exam="상복부 초음파"><span>상복부 초음파</span><span data-exam-description="upper"></span></li><li data-included-exam="국가검진 대상자"><span>국가검진 대상자</span><span data-national-exam-contents></span></li></ul><p class="exam-caution">※ 클래식은 안압·안저검사가 포함되지 않습니다.</p></td><td class="theme-blue compare-basic-cell" data-package="premium"><ul class="compare-included-list"><li data-included-exam="기초검사"><span>기초검사</span></li><li data-included-exam="혈액검사"><span>혈액검사</span></li><li data-included-exam="소변검사"><span>소변검사</span></li><li data-included-exam="골밀도 검사 (40세 이상)"><span>골밀도 검사 (40세 이상)</span></li><li data-included-exam="심전도검사"><span>심전도검사</span><span data-exam-description="ecg"></span></li><li data-included-exam="흉부 X선검사"><span>흉부 X선검사</span><span data-national-xray-note></span></li><li data-included-exam="상복부 초음파"><span>상복부 초음파</span><span data-exam-description="upper"></span></li><li data-included-exam="국가검진 대상자"><span>국가검진 대상자</span><span data-national-exam-contents></span></li></ul></td><td class="theme-purple compare-basic-cell" data-package="prestige"><ul class="compare-included-list"><li data-included-exam="기초검사"><span>기초검사</span></li><li data-included-exam="혈액검사"><span>혈액검사</span></li><li data-included-exam="소변검사"><span>소변검사</span></li><li data-included-exam="골밀도 검사 (40세 이상)"><span>골밀도 검사 (40세 이상)</span></li><li data-included-exam="심전도검사"><span>심전도검사</span><span data-exam-description="ecg"></span></li><li data-included-exam="흉부 X선검사"><span>흉부 X선검사</span><span data-national-xray-note></span></li><li data-included-exam="상복부 초음파"><span>상복부 초음파</span><span data-exam-description="upper"></span></li><li data-included-exam="국가검진 대상자"><span>국가검진 대상자</span><span data-national-exam-contents></span></li></ul></td></tr>
                     <tr class="compare-added-row"><td class="theme-blue compare-added-cell" data-package="premium"><span class="compare-added-exam" data-included-exam="안압·안저검사">안압·안저검사</span><span data-exam-description="eye"></span></td><td class="theme-purple compare-added-cell" data-package="prestige"><span class="compare-added-exam" data-included-exam="안압·안저검사">안압·안저검사</span><span data-exam-description="eye"></span></td></tr>
                     <tr class="compare-added-row"><td class="theme-blue compare-added-cell" data-package="premium"><span class="compare-added-exam" data-included-exam="갑상선 초음파">갑상선 초음파</span></td><td class="theme-purple compare-added-cell" data-package="prestige"><span class="compare-added-exam" data-included-exam="갑상선 초음파">갑상선 초음파</span></td></tr>
                     <tr class="compare-added-row"><td class="theme-blue compare-added-cell" data-package="premium"><span class="compare-added-exam" data-included-exam="하복부 초음파 (남 : 전립선, 여 : 자궁・난소・방광)">하복부 초음파 (남 : 전립선, 여 : 자궁・난소・방광)</span></td><td class="theme-purple compare-added-cell" data-package="prestige"><span class="compare-added-exam" data-included-exam="하복부 초음파 (남 : 전립선, 여 : 자궁・난소・방광)">하복부 초음파 (남 : 전립선, 여 : 자궁・난소・방광)</span></td></tr>
@@ -3196,9 +3282,10 @@
                       <colgroup><col class="detail-label-column"><col class="detail-name-column"><col></colgroup>
                       <thead class="detail-exam-head"><tr><th scope="col">구분</th><th scope="col">검사명</th><th scope="col">검사항목</th></tr></thead>
                     <tbody class="detail-basic-exams">
-                      <tr><th class="detail-group-heading" scope="rowgroup" rowspan="12">기본포함<wbr>검사</th><th class="detail-exam-name" scope="row" data-exam-name="기초검사">기초검사</th><td class="detail-exam-content"><p class="exam-content-text">신체계측 및 체성분분석, 혈압, 맥박, 시력, 청력, 문진</p></td></tr>
+                      <tr><th class="detail-group-heading" scope="rowgroup" rowspan="13">기본포함<wbr>검사</th><th class="detail-exam-name" scope="row" data-exam-name="기초검사">기초검사</th><td class="detail-exam-content"><p class="exam-content-text">신체계측 및 체성분분석, 혈압, 맥박, 시력, 청력, 문진</p></td></tr>
                       <tr><th class="detail-exam-name" scope="row" data-exam-name="혈액검사">혈액검사</th><td class="detail-exam-content"><ul class="exam-content-list exam-content-list--blood"><li>종양표지자(간암, 대장암, 췌장암, 난소암 또는 전립선암)</li><li>갑상선 기능검사</li><li>간기능 및 간염검사</li><li>신장 기능검사</li><li>혈청학적검사</li><li>일반혈액검사</li><li>혈당검사 (Glucose, HbA1c)</li><li>지질혈증검사</li><li>심혈관 기능검사</li><li>췌장 기능검사</li><li>빈혈검사</li><li>전해질검사</li><li>통풍·류마티스검사</li></ul></td></tr>
                       <tr><th class="detail-exam-name" scope="row" data-exam-name="소변검사">소변검사</th><td class="detail-exam-content"><p class="exam-content-text">요단백, 요잠혈 등 비뇨기계통 검사</p></td></tr>
+                      <tr><td class="detail-exam-item" colspan="2" data-exam-name="골밀도 검사 (40세 이상)">골밀도 검사 (40세 이상)</td></tr>
                       <tr><th class="detail-exam-name" scope="row" data-exam-name="심전도검사">심전도검사</th><td class="detail-exam-content"><span data-exam-description="ecg"></span></td></tr>
                       <tr><th class="detail-exam-name" scope="row" data-exam-name="안압·안저검사">안압·안저검사</th><td class="detail-exam-content"><span data-exam-description="eye"></span></td></tr>
                       <tr><td class="detail-exam-item" colspan="2" data-exam-name="흉부 X선검사"><span>흉부 X선검사</span><span data-national-xray-note></span></td></tr>
@@ -3261,9 +3348,10 @@
                       <colgroup><col class="detail-label-column"><col class="detail-name-column"><col></colgroup>
                       <thead class="detail-exam-head"><tr><th scope="col">구분</th><th scope="col">검사명</th><th scope="col">검사항목</th></tr></thead>
                     <tbody class="detail-basic-exams">
-                      <tr><th class="detail-group-heading" scope="rowgroup" rowspan="13">기본포함<wbr>검사</th><th class="detail-exam-name" scope="row" data-exam-name="기초검사">기초검사</th><td class="detail-exam-content"><p class="exam-content-text">신체계측 및 체성분분석, 혈압, 맥박, 시력, 청력, 문진</p></td></tr>
+                      <tr><th class="detail-group-heading" scope="rowgroup" rowspan="14">기본포함<wbr>검사</th><th class="detail-exam-name" scope="row" data-exam-name="기초검사">기초검사</th><td class="detail-exam-content"><p class="exam-content-text">신체계측 및 체성분분석, 혈압, 맥박, 시력, 청력, 문진</p></td></tr>
                       <tr><th class="detail-exam-name" scope="row" data-exam-name="혈액검사">혈액검사</th><td class="detail-exam-content"><ul class="exam-content-list exam-content-list--blood"><li>종양표지자(간암, 대장암, 췌장암, 난소암 또는 전립선암)</li><li>갑상선 기능검사</li><li>간기능 및 간염검사</li><li>신장 기능검사</li><li>혈청학적검사</li><li>일반혈액검사</li><li>혈당검사 (Glucose, HbA1c)</li><li>지질혈증검사</li><li>심혈관 기능검사</li><li>췌장 기능검사</li><li>빈혈검사</li><li>전해질검사</li><li>통풍·류마티스검사</li></ul></td></tr>
                       <tr><th class="detail-exam-name" scope="row" data-exam-name="소변검사">소변검사</th><td class="detail-exam-content"><p class="exam-content-text">요단백, 요잠혈 등 비뇨기계통 검사</p></td></tr>
+                      <tr><td class="detail-exam-item" colspan="2" data-exam-name="골밀도 검사 (40세 이상)">골밀도 검사 (40세 이상)</td></tr>
                       <tr><th class="detail-exam-name" scope="row" data-exam-name="심전도검사">심전도검사</th><td class="detail-exam-content"><span data-exam-description="ecg"></span></td></tr>
                       <tr><th class="detail-exam-name" scope="row" data-exam-name="안압·안저검사">안압·안저검사</th><td class="detail-exam-content"><span data-exam-description="eye"></span></td></tr>
                       <tr><td class="detail-exam-item" colspan="2" data-exam-name="흉부 X선검사"><span>흉부 X선검사</span><span data-national-xray-note></span></td></tr>
@@ -4297,6 +4385,24 @@
             filterPanel(panel, panel.dataset.filter);
           });
         };
+        const activateLinkedTab = () => {
+          const destinations = {
+            'program-personal': 'compare-tab-personal',
+            'program-special': 'compare-tab-special',
+            'compare-tab-personal': 'compare-tab-personal',
+            'compare-tab-special': 'compare-tab-special',
+            'compare-panel-personal': 'compare-tab-personal',
+            'compare-panel-special': 'compare-tab-special',
+          };
+          const id = destinations[location.hash.slice(1)];
+          if (!id) return;
+          const tab = document.getElementById(id);
+          const panel = document.getElementById(tab.getAttribute('aria-controls'));
+          panel.dataset.filter = 'all';
+          activateTab(tab);
+        };
+        activateLinkedTab();
+        addEventListener('hashchange', activateLinkedTab);
         tabs.forEach((tab, index) => {
           tab.addEventListener('click', () => activateTab(tab));
           tab.addEventListener('keydown', event => {

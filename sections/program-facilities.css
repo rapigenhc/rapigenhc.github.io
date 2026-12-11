@@ -1,0 +1,102 @@
+[data-shared-section="program-facilities"] {
+  --facility-space: clamp(78px, 10vw, 140px);
+  width: 100%;
+}
+[data-shared-section="program-facilities"] .program-features {
+  width: 100%;
+  margin: 0;
+  padding-block: var(--facility-space);
+  overflow: hidden;
+  background: radial-gradient(circle at 86% 12%, rgba(255,100,31,.13), transparent 28%), linear-gradient(145deg, #f5f5f5, #fff 68%);
+}
+[data-shared-section="program-facilities"] .feature-carousel-heading {
+  width: min(calc(100% - 40px), 1180px);
+  margin: 0 auto clamp(34px, 5vw, 58px);
+}
+[data-shared-section="program-facilities"] .section-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--brand-dark);
+  font-size: 13px;
+  font-weight: 900;
+  letter-spacing: .1em;
+}
+[data-shared-section="program-facilities"] .section-eyebrow::before {
+  width: 24px;
+  height: 2px;
+  background: currentColor;
+  content: "";
+}
+[data-shared-section="program-facilities"] .program-features .section-title {
+  margin: 20px 0 12px;
+  font-size: clamp(38px, 5vw, 62px);
+  font-weight: 900;
+  line-height: 1.1;
+  letter-spacing: -.055em;
+}
+[data-shared-section="program-facilities"] .section-description { margin: 0; color: var(--copy); font-size: 18px; line-height: 1.7; }
+[data-shared-section="program-facilities"] .feature-carousel {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  width: min(calc(100% - 40px), 1180px);
+  margin: auto;
+  gap: 18px;
+}
+[data-shared-section="program-facilities"] .feature-card {
+  position: relative;
+  min-width: 0;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: 16px;
+  background: #303030;
+}
+[data-shared-section="program-facilities"] .feature-card-image { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .45s; }
+[data-shared-section="program-facilities"] .feature-card:hover .feature-card-image { transform: scale(1.035); }
+[data-shared-section="program-facilities"] .feature-card-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  padding: 24px;
+  background: linear-gradient(180deg, transparent 38%, rgba(25,25,25,.88));
+}
+[data-shared-section="program-facilities"] .feature-keywords { display: flex; flex-wrap: wrap; gap: .4rem; margin-bottom: .65rem; }
+[data-shared-section="program-facilities"] .feature-keyword { padding: .25rem .6rem; border-radius: 999px; background: rgba(255,255,255,.94); color: var(--brand-dark); font-size: 14px; font-weight: 900; }
+[data-shared-section="program-facilities"] .feature-card-title { margin: 0; color: #fff; font-size: 23px; font-weight: 900; line-height: 1.25; }
+[data-shared-section="program-facilities"] .feature-carousel-status { display: none; }
+[data-shared-section="program-facilities"] .feature-carousel-dot { width: 8px; height: 8px; padding: 0; border: 0; border-radius: 999px; background: #d1d5db; }
+[data-shared-section="program-facilities"] .feature-carousel-dot.is-active { width: 24px; background: var(--brand); }
+[data-shared-section="program-facilities"] .program-center-tour { padding-block: var(--facility-space); background: #f5f5f5; }
+[data-shared-section="program-facilities"] .program-center-tour .section-head { max-width: 680px; margin: 0 auto clamp(34px, 5vw, 58px); text-align: center; }
+[data-shared-section="program-facilities"] .program-center-tour .section-title { font-size: clamp(32px, 4.4vw, 54px); font-weight: 900; line-height: 1.17; letter-spacing: -.045em; }
+[data-shared-section="program-facilities"] .program-center-tour .section-copy { margin-top: 20px; color: var(--copy); font-size: clamp(22px, 2vw, 24px); }
+[data-shared-section="program-facilities"] .tour-list { display: grid; grid-template-columns: 1.15fr 1fr 1fr; grid-template-rows: repeat(2, minmax(270px, 1fr)); gap: 18px; }
+[data-shared-section="program-facilities"] .tour-card { position: relative; min-height: 270px; margin: 0; overflow: hidden; border-radius: 16px; }
+[data-shared-section="program-facilities"] .tour-card:first-child { grid-column: 1; grid-row: span 2; min-height: 558px; }
+[data-shared-section="program-facilities"] .tour-card:nth-child(2) { grid-column: 2; grid-row: 1; }
+[data-shared-section="program-facilities"] .tour-card:nth-child(3) { grid-column: 3; grid-row: 1; }
+[data-shared-section="program-facilities"] .tour-card:nth-child(4) { grid-column: 2 / span 2; grid-row: 2; }
+[data-shared-section="program-facilities"] .tour-card:nth-child(4) img { object-position: center 58%; }
+[data-shared-section="program-facilities"] .tour-card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .45s; }
+[data-shared-section="program-facilities"] .tour-card:hover img { transform: scale(1.035); }
+[data-shared-section="program-facilities"] .tour-card figcaption { position: absolute; inset: auto 0 0; padding: 40px 22px 20px; background: linear-gradient(transparent, rgba(48,48,48,.82)); color: #fff; font-size: 17px; font-weight: 800; }
+.program-facilities-fallback { padding-block: 76px; }
+@media (max-width: 760px) {
+  [data-shared-section="program-facilities"] { --facility-space: 76px; }
+  [data-shared-section="program-facilities"] .feature-carousel-heading { width: calc(100% - 32px); margin-bottom: 30px; }
+  [data-shared-section="program-facilities"] .program-features .section-title { font-size: 36px; }
+  [data-shared-section="program-facilities"] .section-description { font-size: 16px; }
+  [data-shared-section="program-facilities"] .feature-carousel { display: flex; width: 100%; gap: 12px; padding: 0 16px 18px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+  [data-shared-section="program-facilities"] .feature-carousel::-webkit-scrollbar { display: none; }
+  [data-shared-section="program-facilities"] .feature-card { flex: 0 0 84%; scroll-snap-align: center; }
+  [data-shared-section="program-facilities"] .feature-card-overlay { padding: 20px; }
+  [data-shared-section="program-facilities"] .feature-card-title { font-size: 21px; }
+  [data-shared-section="program-facilities"] .feature-carousel-status { display: flex; align-items: center; justify-content: center; gap: 8px; }
+  [data-shared-section="program-facilities"] .tour-list { display: flex; gap: 18px; padding-bottom: 18px; overflow-x: auto; scroll-snap-type: x mandatory; }
+  [data-shared-section="program-facilities"] .tour-card, [data-shared-section="program-facilities"] .tour-card:first-child { flex: 0 0 82vw; min-width: 0; min-height: 380px; scroll-snap-align: center; }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-shared-section="program-facilities"] img { transition: none; }
+}

@@ -24,6 +24,7 @@
     </style>
     <link rel="stylesheet" href="sections/site-header.css?v=20261124" />
     <script src="sections/site-header.js?v=20261124" defer></script>
+    <link rel="stylesheet" href="sections/site-hero.css?v=20261211-1" />
   </head>
 <body data-package="외래-탈모" class="bg-white text-gray-900 pb-32 overflow-x-hidden">
 
@@ -35,7 +36,7 @@
         </a>
         <nav class="nav" id="primary-nav" aria-label="주요 메뉴">
           <a href="national.html">국가검진</a>
-          <a href="program.html">종합검진</a>
+          <a href="program_home.html">종합검진</a>
           <a href="ambulatorycare.html">외래진료</a>
           <a href="caution.html">검진주의사항</a>
           <a href="#equipment">장비시설</a>
@@ -50,7 +51,7 @@
 
     <main class="max-w-[1100px] mx-auto px-5 sm:px-8 py-16 sm:py-24 space-y-28 sm:space-y-40">
 
-    <section id="hero" data-aos="fade-up" class="relative overflow-hidden bg-gradient-to-br from-sky-50/90 via-white to-blue-50/40 rounded-[2.5rem] p-8 sm:p-16 lg:p-20 shadow-sm border border-gray-100">
+    <section data-site-hero="split" id="hero" data-aos="fade-up" class="relative overflow-hidden bg-gradient-to-br from-sky-50/90 via-white to-blue-50/40 rounded-[2.5rem] p-8 sm:p-16 lg:p-20 shadow-sm border border-gray-100">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
             <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
                 <div class="inline-flex items-center gap-2.5 px-5 py-2.5 rounded-full bg-sky-100/80 text-[#3eaef9] text-[13px] sm:text-[15px] font-extrabold shadow-sm">
@@ -64,28 +65,13 @@
                 <p class="text-gray-600 text-[15px] sm:text-lg leading-relaxed sm:leading-[1.8] mt-6 break-keep">
                     이마 라인이 넓어지거나 정수리 모발이 얇아졌나요? 무작정 약을 복용하기보다 <strong class="text-gray-800 font-bold">현재 상태를 정확히 확인하고 나에게 맞는 성분(피나스테리드 등)을 처방</strong>받는 것이 중요합니다.
                 </p>
-                <div class="pt-8 grid grid-cols-2 gap-3 sm:gap-4 max-w-[320px] mx-auto lg:mx-0">
-                    <button type="button" onclick="openBottomSheet('외래-탈모')" class="flex flex-col items-center justify-center p-4 sm:p-5 rounded-[1.5rem] bg-[#3eaef9] text-white active:scale-95 transition-all duration-300 shadow-lg shadow-sky-500/30 group">
-                        <div class="w-12 h-12 rounded-2xl bg-white/20 flex items-center justify-center mb-2 group-hover:scale-105 transition-transform">
-                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
-                        </div>
-                        <span class="text-[14px] sm:text-[15px] font-bold">간편예약</span>
-                    </button>
 
-                    <a href="tel:1544-5189" class="flex flex-col items-center justify-center p-4 sm:p-5 rounded-[1.5rem] bg-white border border-gray-200 text-gray-800 active:scale-95 transition-all duration-300 shadow-sm hover:border-[#3eaef9] group">
-                        <div class="w-12 h-12 rounded-2xl bg-gray-50 text-gray-600 flex items-center justify-center mb-2 group-hover:text-[#3eaef9] group-hover:bg-sky-50 transition-colors">
-                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path></svg>
-                        </div>
-                        <span class="text-[14px] sm:text-[15px] font-bold">전화문의</span>
-                    </a>
-
-                </div>
             </div>
 
             <div class="lg:col-span-5 flex justify-center mt-4 lg:mt-0">
-                <div class="relative w-full max-w-[26rem] aspect-[3/4] rounded-[3rem] overflow-hidden shadow-2xl border-[6px] border-white bg-gray-50">
+                <div data-hero-photo class="relative w-full max-w-[26rem] aspect-[3/4] rounded-[3rem] overflow-hidden shadow-2xl border-[6px] border-white bg-gray-50">
                     <img src="img/hairloss-hero.jpg" alt="래피젠헬스케어 탈모 진료 비주얼" class="w-full h-full object-cover">
-                    <div class="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent"></div>
+                    <div data-hero-gradient class="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent"></div>
                     <!-- <div class="absolute bottom-8 left-6 right-6 bg-white/65 backdrop-blur-xl p-5 rounded-2xl border border-white/50 text-[15px] sm:text-base font-extrabold text-gray-800 text-center shadow-lg">
                         ✨ 비급여 진료비: 3개월 5천원
                     </div> -->

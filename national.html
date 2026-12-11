@@ -1096,6 +1096,8 @@
 </style>
       <link rel="stylesheet" href="sections/site-header.css?v=20261124" />
     <script src="sections/site-header.js?v=20261124" defer></script>
+    <link rel="stylesheet" href="sections/site-hero.css?v=20261211-2" />
+    <script src="sections/site-hero.js?v=20261211-2" defer></script>
   </head>
   <body data-package="국가검진">
     <header class="site-header shared-header" id="site-header">
@@ -1106,7 +1108,7 @@
         </a>
         <nav class="nav" id="primary-nav" aria-label="주요 메뉴">
           <a aria-current="page" href="national.html">국가검진</a>
-          <a href="program.html">종합검진</a>
+          <a href="program_home.html">종합검진</a>
           <a href="ambulatorycare.html">외래진료</a>
           <a href="caution.html">검진주의사항</a>
           <a href="#interior">장비시설</a>
@@ -1119,24 +1121,10 @@
       </div>
     </header>
     <main id="top">
-      <section class="hero" id="hero" aria-labelledby="hero-title">
-        <img
-          class="hero-media"
-          src="img/interior-pic-01.jpg"
-          alt="래피젠헬스케어 건강검진센터 내부"
-        />
-        <div class="shell hero-inner">
-          <span class="hero-kicker">국민건강보험공단 지정 검진기관</span>
-          <h1 id="hero-title">2026 국가건강검진<br /></h1>
-          <p class="hero-copy">
-            국가검진, 5대 암검진, 추가검사까지 한 공간에서
-          </p>
-          <div class="hero-actions">
-            <a class="button brand" href="#reservation"
-              >예약 신청하기 <span aria-hidden="true">→</span></a
-            ><a class="button glass" href="#national-info">대상자 확인하기</a>
-          </div>
-        </div>
+      <section class="hero site-hero" id="hero" data-site-hero="shared" data-shared-hero="national.html" aria-labelledby="hero-title">
+        <div class="site-hero__content"><div class="site-hero__copy"><p class="site-hero__label">국민건강보험공단 지정 검진기관</p>
+      <h1 class="site-hero__title" id="hero-title">2026 국가건강검진<br /></h1>
+      <p class="site-hero__lead">국가검진, 5대 암검진, 추가검사까지 한 공간에서</p></div></div>
       </section>
 
       <section

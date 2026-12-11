@@ -2,7 +2,7 @@
     const loaderScript = document.currentScript;
     const root = new URL('.', loaderScript.src);
     const requestedSections = loaderScript.dataset.sharedSections || 'all';
-    if (requestedSections !== 'directions' && !document.querySelector('link[data-shared-sections-style]')) {
+    if (requestedSections !== 'directions' && requestedSections !== 'program-facilities' && !document.querySelector('link[data-shared-sections-style]')) {
         const link = document.createElement('link');
         link.rel = 'stylesheet';
         link.href = new URL('shared-sections.css', root).href;
@@ -33,6 +33,19 @@
     const findSectionByText = text => Array.from(document.querySelectorAll('section')).find(section => section.textContent.includes(text));
 
     try {
+        if (requestedSections === 'program-facilities') {
+            const target = document.querySelector('[data-shared-section="program-facilities"]');
+            if (!target) return;
+            const [feature, tour] = await Promise.all([
+                load('program-lifetime-care.html'), load('program-center-tour.html')
+            ]);
+            target.replaceChildren(feature, tour);
+            initProgramFeature(target);
+            target.dataset.sharedLoaded = 'true';
+            if (window.AOS) window.AOS.refreshHard();
+            return;
+        }
+
         if (requestedSections === 'directions') {
             const directions = await load('national-directions.html');
             const existing = document.querySelectorAll('#directions, #location');
@@ -140,6 +153,48 @@
         if (window.AOS) window.AOS.refreshHard();
     } catch (error) {
         console.error('[공용 섹션]', error);
+    }
+
+    function initProgramFeature(root) {
+        const carousel = root.querySelector('#feature-carousel');
+        const status = root.querySelector('#feature-carousel-status');
+        const cards = Array.from(carousel.querySelectorAll('.feature-card'));
+        const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+        const dots = cards.map((card, index) => {
+            const dot = document.createElement('button');
+            dot.type = 'button';
+            dot.className = 'feature-carousel-dot';
+            dot.setAttribute('aria-label', `${index + 1}번째 특징: ${card.querySelector('h3').textContent}`);
+            dot.addEventListener('click', () => carousel.scrollTo({
+                left: card.offsetLeft - (carousel.clientWidth - card.offsetWidth) / 2,
+                behavior: reducedMotion.matches ? 'instant' : 'smooth'
+            }));
+            return dot;
+        });
+        status.replaceChildren(...dots);
+        carousel.tabIndex = 0;
+        carousel.setAttribute('role', 'region');
+        const sync = () => {
+            const center = carousel.scrollLeft + carousel.clientWidth / 2;
+            let nearest = 0;
+            cards.forEach((card, index) => {
+                const distance = Math.abs(card.offsetLeft + card.offsetWidth / 2 - center);
+                const previous = cards[nearest];
+                if (distance < Math.abs(previous.offsetLeft + previous.offsetWidth / 2 - center)) nearest = index;
+            });
+            dots.forEach((dot, index) => {
+                dot.classList.toggle('is-active', index === nearest);
+                if (index === nearest) dot.setAttribute('aria-current', 'true');
+                else dot.removeAttribute('aria-current');
+            });
+        };
+        let frame;
+        carousel.addEventListener('scroll', () => {
+            cancelAnimationFrame(frame);
+            frame = requestAnimationFrame(sync);
+        }, { passive: true });
+        addEventListener('resize', sync);
+        requestAnimationFrame(sync);
     }
 
     function initInjections() {

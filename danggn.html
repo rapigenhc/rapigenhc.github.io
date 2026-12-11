@@ -1239,6 +1239,90 @@
       .location-section {
         background: #fff;
       }
+      .discount-section {
+        background:
+          radial-gradient(
+            circle at 88% 18%,
+            rgba(255, 100, 31, 0.14),
+            transparent 28%
+          ),
+          linear-gradient(145deg, #fff 0%, #f5f5f5 100%);
+      }
+      .discount-wrap {
+        display: grid;
+        grid-template-columns: 1fr 0.9fr;
+        align-items: center;
+        gap: clamp(2rem, 6vw, 5rem);
+      }
+      .discount-copy {
+        padding-block: clamp(1rem, 3vw, 2rem);
+      }
+      .discount-copy h2 {
+        margin-top: 1.1rem;
+        font-size: clamp(2rem, 4vw, 3.2rem);
+        line-height: 1.1;
+        letter-spacing: -0.045em;
+      }
+      .discount-copy h2 span {
+        color: var(--brand);
+      }
+      .discount-price {
+        display: flex;
+        align-items: flex-end;
+        gap: 0.8rem;
+        margin-top: 1.8rem;
+      }
+      .discount-price del {
+        color: #8a8a8a;
+      }
+      .discount-price strong {
+        color: var(--brand);
+        font-size: clamp(2.2rem, 5vw, 3.7rem);
+        line-height: 1;
+      }
+      .discount-note {
+        margin-top: 1rem;
+        color: var(--copy);
+      }
+      .discount-visual {
+        position: relative;
+        min-height: 29rem;
+        overflow: hidden;
+        border-radius: 16px;
+        background: #ddd;
+      }
+      .discount-visual img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .discount-visual:after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          90deg,
+          rgba(255, 255, 255, 0.18),
+          transparent 40%
+        );
+      }
+      @media (max-width: 920px) {
+        .discount-wrap {
+          grid-template-columns: 1fr;
+        }
+        .discount-visual {
+          min-height: 22rem;
+          order: -1;
+        }
+      }
+      @media (max-width: 620px) {
+        .discount-visual {
+          min-height: 17rem;
+        }
+        .discount-copy {
+          padding-bottom: 0;
+        }
+      }
       @media (max-width: 920px) {
         .hours-grid {
           grid-template-columns: 1fr;
@@ -1481,6 +1565,8 @@
     </style>
       <link rel="stylesheet" href="sections/site-header.css?v=20261124" />
     <script src="sections/site-header.js?v=20261124" defer></script>
+    <link rel="stylesheet" href="sections/site-hero.css?v=20261211-2" />
+    <script src="sections/site-hero.js?v=20261211-2" defer></script>
   </head>
   <body data-page-name="danggn.html">
     <header class="site-header shared-header" id="site-header">
@@ -1491,7 +1577,7 @@
         </a>
         <nav class="nav" id="primary-nav" aria-label="주요 메뉴">
           <a href="national.html">국가검진</a>
-          <a href="program.html">종합검진</a>
+          <a href="program_home.html">종합검진</a>
           <a href="ambulatorycare.html">외래진료</a>
           <a href="caution.html">검진주의사항</a>
           <a href="#equipment">장비시설</a>
@@ -1504,36 +1590,10 @@
       </div>
     </header>
     <main id="top">
-      <section class="hero" aria-labelledby="hero-title">
-        <img
-          class="hero-media"
-          src="img/hero-concept-img.png"
-          alt="래피젠헬스케어 건강검진센터의 쾌적한 로비"
-        />
-        <div class="hero-shade"></div>
-        <div class="shell hero-content">
-          <div class="hero-copy">
-            <p class="hero-label">RAPIGEN HEALTHCARE</p>
-            <h1 id="hero-title">건강검진,<br />아직이신가요?</h1>
-            <p class="hero-lead">
-              대학병원과 동등한 검사장비와 결과 사후관리까지, 품격있게
-            </p>
-            <!-- <ul class="hero-points" aria-label="센터 핵심 특징">
-              <li>정밀 검사 장비</li>
-              <li>공항 테마 검진 동선</li>
-              <li>검진·외래 통합 안내</li>
-            </ul> -->
-            <div class="hero-actions">
-              <a class="button brand" href="#services"
-                >검진 프로그램 보기 <span class="arrow">→</span></a
-              ><a class="button light" href="#booking">예약 신청하기</a>
-            </div>
-          </div>
-        </div>
-        <aside class="hero-note" aria-label="빠른 연락처와 운영시간">
-          <div><small>검진 상담</small><strong>1544-5189</strong></div>
-          <div><small>월화목금</small><strong>07:00 – 16:00</strong></br><small>수,토요일</small><strong>07:00 – 12:00</strong></div>
-        </aside>
+      <section class="hero site-hero" id="hero" data-site-hero="shared" data-shared-hero="danggn.html" aria-labelledby="hero-title">
+        <div class="site-hero__content"><div class="site-hero__copy"><p class="site-hero__label">RAPIGEN HEALTHCARE</p>
+      <h1 class="site-hero__title" id="hero-title">건강검진,<br />아직이신가요?</h1>
+      <p class="site-hero__lead">대학병원과 동등한 검사장비와 결과 사후관리까지, 품격있게</p></div></div>
       </section>
       <section
         class="section reviews-section"
@@ -1668,7 +1728,7 @@
                 <p>2026년 국가(공단)검진 대상자 안내</p>
                 <span class="text-link">자세히 보기 →</span>
               </div></a
-            ><a class="service-card" href="program.html"
+            ><a class="service-card" href="program_home.html"
               ><img src="img/concept-mri.jpg" alt="종합검진 프로그램 안내" />
               <div class="service-content">
                 <span class="service-index">02</span>
@@ -1690,6 +1750,42 @@
                 <span class="text-link">진료 안내 보기 →</span>
               </div></a
             >
+          </div>
+        </div>
+      </section>
+
+      <section
+        class="section discount-section"
+        id="additional-discount"
+        aria-labelledby="discount-title"
+      >
+        <div class="shell discount-wrap">
+          <div class="discount-copy">
+            <span class="eyebrow">SPECIAL EVENT · 국가검진 수검자 한정</span>
+            <h2 id="discount-title">
+              국가검진 받으시는 날,<br /><span style="line-height: 180%"
+                >프리미엄 추가검사 할인</span
+              >
+            </h2>
+            <div class="discount-price">
+              <del>19만원~</del><strong>10만원~</strong>
+            </div>
+            <p class="discount-note">
+              혈액종합검사, 종양표지자 검사, 초음파 검사추가 할인
+            </p>
+            <a
+              class="button brand"
+              href="2026plus.html"
+              style="margin-top: 1.5rem"
+              >이벤트 할인가 확인하기 <span aria-hidden="true">→</span></a
+            >
+          </div>
+          <div class="discount-visual">
+            <img
+              src="img/eq-ultrasound.jpg"
+              alt="래피젠헬스케어 초음파 검사 모습"
+              loading="lazy"
+            />
           </div>
         </div>
       </section>

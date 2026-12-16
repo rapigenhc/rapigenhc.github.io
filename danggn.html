@@ -1239,89 +1239,399 @@
       .location-section {
         background: #fff;
       }
-      .discount-section {
-        background:
-          radial-gradient(
-            circle at 88% 18%,
-            rgba(255, 100, 31, 0.14),
-            transparent 28%
-          ),
-          linear-gradient(145deg, #fff 0%, #f5f5f5 100%);
+      #packages {
+        --space: clamp(64px, 7vw, 100px);
       }
-      .discount-wrap {
+      #packages .section-head {
+        margin-bottom: 32px;
+      }
+      #packages .section-copy {
+        font-size: clamp(16px, 1.8vw, 20px);
+        margin-top: 16px;
+      }
+      #packages .package-grid {
         display: grid;
-        grid-template-columns: 1fr 0.9fr;
-        align-items: center;
-        gap: clamp(2rem, 6vw, 5rem);
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 24px;
+        align-items: start;
       }
-      .discount-copy {
-        padding-block: clamp(1rem, 3vw, 2rem);
+      #packages .plus-package {
+        padding: clamp(24px, 3.3vw, 40px);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        background: #fff;
       }
-      .discount-copy h2 {
-        margin-top: 1.1rem;
-        font-size: clamp(2rem, 4vw, 3.2rem);
-        line-height: 1.1;
-        letter-spacing: -0.045em;
+      #packages .plus-package.precision {
+        border-color: var(--brand);
+        box-shadow: 0 12px 36px #ff641f0c;
       }
-      .discount-copy h2 span {
-        color: var(--brand);
+      #packages .package-label {
+        display: inline-block;
+        margin-bottom: 13px;
+        padding: 5px 11px;
+        border-radius: 7px;
+        background: var(--soft);
+        color: var(--copy);
+        font-size: 12px;
+        font-weight: 800;
+        letter-spacing: 0.06em;
       }
-      .discount-price {
+      #packages .precision .package-label {
+        background: var(--brand-soft);
+        color: var(--brand-dark);
+      }
+      #packages .plus-package h3 {
+        margin: 0;
+        font-size: clamp(27px, 2.9vw, 34px);
+        letter-spacing: -0.05em;
+        line-height: 1.25;
+      }
+      #packages .package-subtitle {
+        margin: 12px 0 24px;
+        color: var(--copy);
+        font-size: 16px;
+      }
+      #packages .package-price {
         display: flex;
-        align-items: flex-end;
-        gap: 0.8rem;
-        margin-top: 1.8rem;
+        flex-wrap: wrap;
+        align-items: baseline;
+        gap: 10px;
+        padding-bottom: 24px;
+        border-bottom: 1px solid var(--line);
       }
-      .discount-price del {
-        color: #8a8a8a;
-      }
-      .discount-price strong {
-        color: var(--brand);
-        font-size: clamp(2.2rem, 5vw, 3.7rem);
+      #packages .package-price strong {
+        font-size: 48px;
         line-height: 1;
+        letter-spacing: -0.06em;
       }
-      .discount-note {
-        margin-top: 1rem;
+      #packages .package-price strong span {
+        font-size: 23px;
+        margin-left: 3px;
+      }
+      #packages .package-price small {
+        color: var(--copy);
+        font-size: 13px;
+      }
+      #packages .precision .package-price strong {
+        color: var(--brand-dark);
+      }
+      #packages .package-includes {
+        display: grid;
+        gap: 18px;
+        margin: 26px 0;
+      }
+      #packages .exam-category {
+        display: grid;
+        grid-template-columns: 32px 1fr;
+        gap: 12px;
+        align-items: start;
+      }
+      #packages .category-mark {
+        display: grid;
+        place-items: center;
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        background: var(--brand-soft);
+        color: var(--brand-dark);
+        font-size: 14px;
+        font-weight: 850;
+      }
+      #packages .exam-category h4 {
+        margin: 0 0 4px;
+        font-size: 18px;
+        line-height: 1.45;
+      }
+      #packages .exam-category p {
+        margin: 0;
+        color: var(--copy);
+        font-size: 14px;
+        line-height: 1.65;
+      }
+      #packages .exam-category small {
+        display: block;
+        margin-top: 4px;
+        color: var(--copy);
+        font-size: 12px;
+      }
+      #packages .exam-category.ultrasound {
+        padding: 17px;
+        margin-inline: -4px;
+        border-radius: 12px;
+        background: var(--brand-soft);
+      }
+      #packages .exam-category.ultrasound .category-mark {
+        background: #fff;
+      }
+      #packages .package-cta {
+        width: 100%;
+        margin-top: 18px;
+      }
+      #packages .exam-details {
+        margin-top: 8px;
+        border-top: 1px solid var(--line);
+      }
+      #packages .exam-details summary {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+        min-height: 54px;
+        padding-block: 14px;
+        cursor: pointer;
+        list-style: none;
+        font-size: 15px;
+        font-weight: 800;
+      }
+      #packages summary::-webkit-details-marker {
+        display: none;
+      }
+      #packages .exam-details summary::after {
+        content: "+";
+        color: var(--brand-dark);
+        font-size: 24px;
+        font-weight: 500;
+      }
+      #packages .exam-details[open] > summary::after {
+        content: "−";
+      }
+      #packages .exam-detail-content {
+        padding: 4px 0 18px;
+      }
+      #packages .exam-detail-content h4 {
+        margin: 20px 0 10px;
+        font-size: 15px;
+      }
+      #packages .exam-detail-content h4:first-child {
+        margin-top: 4px;
+      }
+      #packages .exam-list {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+      #packages .exam-list li {
+        padding: 11px 0;
+        border-bottom: 1px solid #eee;
+      }
+      #packages .exam-list strong {
+        display: block;
+        font-size: 14px;
+        font-weight: 700;
+      }
+      #packages .exam-list span {
+        display: block;
+        margin-top: 3px;
+        color: var(--copy);
+        font-size: 13px;
+        line-height: 1.65;
+      }
+      #packages .exam-detail-note {
+        margin: 14px 0 0;
+        color: var(--copy);
+        font-size: 12px;
+        line-height: 1.7;
+      }
+      #packages .package-notes {
+        margin: 24px 0 0;
+        padding: 20px 24px;
+        background: #ffffffb3;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        color: var(--copy);
+        font-size: 13px;
+      }
+      #packages .package-notes p {
+        margin: 0;
+      }
+      #packages .package-notes p + p {
+        margin-top: 6px;
+      }
+      #packages .exam-category.tumor-markers {
+        padding: 16px;
+        margin-inline: -4px;
+        border-radius: 12px;
+        border: 1px solid #ffd6c4;
+        background: var(--brand-soft);
+      }
+      #packages .tumor-markers .category-mark {
+        background: #fff;
+      }
+      #packages .tumor-markers h4 {
+        color: var(--brand-dark);
+        font-size: 19px;
+      }
+      #packages .included-tag {
+        display: block;
+        margin-bottom: 4px;
+        color: var(--brand-dark);
+        font-size: 11px;
+        font-weight: 800;
+      }
+      #packages .exam-category.ultrasound {
+        background: var(--soft);
+      }
+      #packages .exam-detail-intro {
+        margin: 0 0 18px;
+        color: var(--copy);
+        font-size: 13px;
+        line-height: 1.7;
+      }
+      #packages .exam-table {
+        width: 100%;
+        margin: 0 0 24px;
+        table-layout: fixed;
+        border-collapse: collapse;
+        text-align: left;
+        font-size: 13px;
+        line-height: 1.65;
+      }
+      #packages .exam-table:last-of-type {
+        margin-bottom: 0;
+      }
+      #packages .exam-table caption {
+        padding: 0 0 11px;
+        text-align: left;
+        color: var(--ink);
+        font-size: 15px;
+        font-weight: 800;
+      }
+      #packages .exam-table .exam-category-col {
+        width: 23%;
+      }
+      #packages .exam-table .exam-item-col {
+        width: 38%;
+      }
+      #packages .exam-table .exam-condition-col {
+        width: 39%;
+      }
+      #packages .exam-table th,
+      #packages .exam-table td {
+        padding: 11px 9px;
+        border: 1px solid var(--line);
+        vertical-align: top;
+        overflow-wrap: anywhere;
+      }
+      #packages .exam-table thead th {
+        background: var(--ink);
+        color: #fff;
+        font-weight: 700;
+        text-align: center;
+      }
+      #packages .exam-table tbody th {
+        background: #f7f7f7;
+        color: var(--ink);
+        font-weight: 700;
+      }
+      #packages .exam-table tbody td:last-child {
         color: var(--copy);
       }
-      .discount-visual {
-        position: relative;
-        min-height: 29rem;
-        overflow: hidden;
-        border-radius: 16px;
-        background: #ddd;
+      #packages .tumor-table caption {
+        color: var(--brand-dark);
       }
-      .discount-visual img {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
+      #packages .tumor-table thead th {
+        background: var(--brand-dark);
       }
-      .discount-visual:after {
-        content: "";
-        position: absolute;
-        inset: 0;
-        background: linear-gradient(
-          90deg,
-          rgba(255, 255, 255, 0.18),
-          transparent 40%
-        );
+      #packages .tumor-table tbody th {
+        background: #fff5ef;
       }
-      @media (max-width: 920px) {
-        .discount-wrap {
+      @media (max-width: 760px) {
+        #packages .package-grid {
           grid-template-columns: 1fr;
+          gap: 20px;
         }
-        .discount-visual {
-          min-height: 22rem;
-          order: -1;
+        #packages .package-price strong {
+          font-size: 43px;
         }
       }
       @media (max-width: 620px) {
-        .discount-visual {
-          min-height: 17rem;
+        #packages .plus-package {
+          padding: 25px 22px;
         }
-        .discount-copy {
-          padding-bottom: 0;
+        #packages .plus-package h3 {
+          font-size: 29px;
         }
+        #packages .package-subtitle {
+          margin-bottom: 22px;
+          font-size: 15px;
+        }
+        #packages .package-price {
+          padding-bottom: 22px;
+        }
+        #packages .package-includes {
+          gap: 17px;
+          margin-block: 23px;
+        }
+        #packages .exam-category {
+          grid-template-columns: 28px 1fr;
+          gap: 10px;
+        }
+        #packages .category-mark {
+          width: 28px;
+          height: 28px;
+          font-size: 12px;
+        }
+        #packages .exam-category h4 {
+          font-size: 16px;
+        }
+        #packages .exam-category p {
+          font-size: 13px;
+        }
+        #packages .package-notes {
+          padding: 18px;
+          font-size: 12px;
+        }
+        #packages .exam-category.tumor-markers {
+          padding: 15px 12px;
+        }
+        #packages .tumor-markers h4 {
+          font-size: 17px;
+        }
+        #packages .exam-detail-content {
+          margin-inline: -10px;
+        }
+        #packages .exam-detail-intro,
+        #packages .exam-detail-note {
+          margin-inline: 10px;
+        }
+        #packages .exam-table {
+          font-size: 12px;
+          line-height: 1.65;
+        }
+        #packages .exam-table caption {
+          padding-inline: 3px;
+          font-size: 14px;
+        }
+        #packages .exam-table th,
+        #packages .exam-table td {
+          padding: 10px 6px;
+        }
+        #packages .exam-table thead th {
+          padding-block: 11px;
+        }
+      }
+      @media (max-width: 620px) {
+        #packages {
+          --space: 56px;
+        }
+      }
+      #booking-package {
+        width: 100%;
+        min-height: 60px;
+        padding: 10px 42px 10px 18px;
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        color: var(--ink);
+        background-color: var(--soft);
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='m4 6 4 4 4-4' fill='none' stroke='%23686868' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+        background-repeat: no-repeat;
+        background-position: right 16px center;
+        font: inherit;
+        appearance: none;
+      }
+      #booking-package:focus-visible {
+        border-color: var(--brand);
+        background-color: #fff;
       }
       @media (max-width: 920px) {
         .hours-grid {
@@ -1662,6 +1972,20 @@
             </div>
             <form class="booking-form" id="booking-form" novalidate>
               <div class="field">
+                <label for="booking-package">관심 패키지</label>
+                <select id="booking-package" name="package">
+                  <option value="건강검진 상담">
+                    상담 후 선택할게요
+                  </option>
+                  <option value="국가검진 플러스 기본 10만원">
+                    국가검진 + 기본 · 10만원
+                  </option>
+                  <option value="국가검진 플러스 정밀 15만원">
+                    국가검진 + 정밀 · 15만원
+                  </option>
+                </select>
+              </div>
+              <div class="field">
                 <label for="user-name">이름</label
                 ><input
                   id="user-name"
@@ -1703,6 +2027,484 @@
                 aria-live="polite"
               ></p>
             </form>
+          </div>
+        </div>
+      </section>
+      <section
+        class="section soft"
+        id="packages"
+        aria-labelledby="packages-title"
+      >
+        <div class="shell">
+          <div class="section-head center">
+            <p class="eyebrow">Checkup Plus</p>
+            <h2 class="section-title" id="packages-title">
+              국가검진에 필요한 검사만,<br />두 가지 플러스
+            </h2>
+            <p class="section-copy">
+              국가검진 대상자라면, 암검진 대상자도 함께.<br />혈액종합검사에
+              초음파를 선택해 보세요.
+            </p>
+          </div>
+          <div class="package-grid">
+            <article class="plus-package" aria-labelledby="package-basic-title">
+              <span class="package-label">PLUS 01</span>
+              <h3 id="package-basic-title">국가검진 + 기본</h3>
+              <p class="package-subtitle">혈액으로 살펴보는 종합 건강 지표</p>
+              <div class="package-price">
+                <strong>10<span>만원</span></strong
+                ><small>비급여 기준 19만원 상당</small>
+              </div>
+              <div class="package-includes">
+                <div class="exam-category">
+                  <span class="category-mark" aria-hidden="true">01</span>
+                  <div>
+                    <h4>국가건강검진</h4>
+                    <p>
+                      신체계측 · 혈압 · 흉부 X-ray 등<br />암검진은 공단 대상
+                      항목에 따라 진행
+                    </p>
+                  </div>
+                </div>
+                <div class="exam-category">
+                  <span class="category-mark" aria-hidden="true">+</span>
+                  <div>
+                    <h4>혈액종합검사</h4>
+                    <p>
+                      간·신장 기능 · 혈중 지질 · 빈혈<br />갑상선 기능 · 간염 ·
+                      소변검사 등
+                    </p>
+                  </div>
+                </div>
+                <div class="exam-category tumor-markers">
+                  <span class="category-mark" aria-hidden="true">+</span>
+                  <div>
+                    <!-- <span class="included-tag">두 패키지 공통 포함</span> -->
+                    <h4>종양표지자검사</h4>
+                    <p>AFP · CEA · CA 19-9 · PSA(남) · CA125(여)</p>
+                    <small>간 · 췌장 · 소화기 · 전립선 · 난소 관련 지표</small>
+                  </div>
+                </div>
+              </div>
+              <details class="exam-details">
+                <summary>검사 세부항목 자세히 보기</summary>
+                <div class="exam-detail-content">
+                  <p class="exam-detail-intro">
+                    대표 검사와 관련질환을 정리했습니다. 국가검진·암검진은
+                    본인의 공단 대상 항목에 따라 진행합니다.
+                  </p>
+                  <table class="exam-table">
+                    <caption>
+                      기본검사 · 혈액종합검사
+                    </caption>
+                    <colgroup>
+                      <col class="exam-category-col" />
+                      <col class="exam-item-col" />
+                      <col class="exam-condition-col" />
+                    </colgroup>
+                    <thead>
+                      <tr>
+                        <th scope="col">구분</th>
+                        <th scope="col">검사항목</th>
+                        <th scope="col">관련질환</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <th scope="row">기초검사</th>
+                        <td>신체계측 · 혈압 · 시력 · 청력</td>
+                        <td>비만 · 고혈압 등</td>
+                      </tr>
+                      <tr>
+                        <th scope="row">흉부촬영</th>
+                        <td>흉부 X-ray</td>
+                        <td>폐 · 기관지질환 등</td>
+                      </tr>
+                      <tr>
+                        <th scope="row">소변검사</th>
+                        <td>요단백 · 요당 등</td>
+                        <td>신장 · 요로질환, 당뇨병 등</td>
+                      </tr>
+                      <tr>
+                        <th scope="row">일반혈액</th>
+                        <td>혈색소 · 혈소판 등</td>
+                        <td>빈혈 · 혈액질환 등</td>
+                      </tr>
+                      <tr>
+                        <th scope="row">당뇨검사</th>
+                        <td>공복혈당 · 당화혈색소(HbA1c)</td>
+                        <td>당뇨병</td>
+                      </tr>
+                      <tr>
+                        <th scope="row">간 · 담도</th>
+                        <td>AST · ALT · γ-GTP 등</td>
+                        <td>간 · 담도질환 등</td>
+                      </tr>
+                      <tr>
+                        <th scope="row">신장기능</th>
+                        <td>BUN · Cr · BUN/Cr 비율 · GFR</td>
+                        <td>신장질환 등</td>
+                      </tr>
+                      <tr>
+                        <th scope="row">지질 · 심혈관</th>
+                        <td>총콜레스테롤 · 중성지방 · HDL · LDL · CK</td>
+                        <td>이상지질혈증 등</td>
+                      </tr>
+                      <tr>
+                        <th scope="row">췌장기능</th>
+                        <td>Amylase</td>
+                        <td>췌장염 등</td>
+                      </tr>
+                      <tr>
+                        <th scope="row">철 대사</th>
+                        <td>Fe · UIBC · TIBC · 철포화율 · Ferritin</td>
+                        <td>철결핍성 빈혈 · 철 대사 이상 등</td>
+                      </tr>
+                      <tr>
+                        <th scope="row">골 대사</th>
+                        <td>칼슘 · 인(P)</td>
+                        <td>골 · 부갑상선 관련 질환 등</td>
+                      </tr>
+                      <tr>
+                        <th scope="row">갑상선기능</th>
+                        <td>TSH</td>
+                        <td>갑상선 기능 이상</td>
+                      </tr>
+                      <tr>
+                        <th scope="row">통풍</th>
+                        <td>요산</td>
+                        <td>통풍</td>
+                      </tr>
+                      <tr>
+                        <th scope="row">염증</th>
+                        <td>류마티스인자(RF)</td>
+                        <td>류마티스관절염 등</td>
+                      </tr>
+                      <tr>
+                        <th scope="row">간염</th>
+                        <td>A · B · C형 간염 관련 항원 · 항체</td>
+                        <td>바이러스간염 등</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                  <table class="exam-table tumor-table">
+                    <caption>
+                      종양표지자검사 · 혈액종합검사에 포함
+                    </caption>
+                    <colgroup>
+                      <col class="exam-category-col" />
+                      <col class="exam-item-col" />
+                      <col class="exam-condition-col" />
+                    </colgroup>
+                    <thead>
+                      <tr>
+                        <th scope="col">구분</th>
+                        <th scope="col">검사항목</th>
+                        <th scope="col">관련질환</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <th scope="row">간 관련</th>
+                        <td>AFP</td>
+                        <td>간암 · 간경화 · 간염 등</td>
+                      </tr>
+                      <tr>
+                        <th scope="row">소화기 관련</th>
+                        <td>CEA</td>
+                        <td>대장 등 소화기계 종양 관련</td>
+                      </tr>
+                      <tr>
+                        <th scope="row">췌장 · 담도</th>
+                        <td>CA 19-9</td>
+                        <td>췌장 · 담낭 · 담도 종양 관련</td>
+                      </tr>
+                      <tr>
+                        <th scope="row">전립선(남)</th>
+                        <td>PSA</td>
+                        <td>전립선암 · 전립선비대증 등</td>
+                      </tr>
+                      <tr>
+                        <th scope="row">난소(여)</th>
+                        <td>CA125</td>
+                        <td>난소 종양 · 자궁내막 관련 질환 등</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                  <p class="exam-detail-note">
+                    관련질환은 검사 결과를 이해하기 위한 참고정보입니다.
+                    종양표지자 수치만으로 암을 확진하거나 배제할 수 없으며,
+                    의료진의 종합적인 판단이 필요합니다.
+                  </p>
+                </div>
+              </details>
+              <a
+                class="button outline package-cta"
+                href="#booking"
+                data-booking-package="국가검진 플러스 기본 10만원"
+                >기본 패키지 상담하기 <span aria-hidden="true">→</span></a
+              >
+            </article>
+            <article
+              class="plus-package precision"
+              aria-labelledby="package-precision-title"
+            >
+              <span class="package-label">PLUS 02</span>
+              <h3 id="package-precision-title">국가검진 + 정밀</h3>
+              <p class="package-subtitle">혈액 수치와 선택 부위를 함께 확인</p>
+              <div class="package-price">
+                <strong>15<span>만원</span></strong
+                ><small>비급여 기준 29만원 상당</small>
+              </div>
+              <div class="package-includes">
+                <div class="exam-category">
+                  <span class="category-mark" aria-hidden="true">01</span>
+                  <div>
+                    <h4>국가건강검진</h4>
+                    <p>
+                      신체계측 · 혈압 · 흉부 X-ray 등<br />암검진은 공단 대상
+                      항목에 따라 진행
+                    </p>
+                  </div>
+                </div>
+                <div class="exam-category">
+                  <span class="category-mark" aria-hidden="true">+</span>
+                  <div>
+                    <h4>혈액종합검사</h4>
+                    <p>
+                      간·신장 기능 · 혈중 지질 · 빈혈<br />갑상선 기능 · 간염 ·
+                      소변검사 등
+                    </p>
+                  </div>
+                </div>
+                <div class="exam-category tumor-markers">
+                  <span class="category-mark" aria-hidden="true">+</span>
+                  <div>
+                    <!-- <span class="included-tag">두 패키지 공통 포함</span> -->
+                    <h4>종양표지자검사</h4>
+                    <p>AFP · CEA · CA 19-9 · PSA(남) · CA125(여)</p>
+                    <small>간 · 췌장 · 소화기 · 전립선 · 난소 관련 지표</small>
+                  </div>
+                </div>
+                <div class="exam-category ultrasound">
+                  <span class="category-mark" aria-hidden="true">+</span>
+                  <div>
+                    <h4>초음파 1부위 선택</h4>
+                    <p>
+                      상복부 · 갑상선 · 하복부 중 택 1<br />하복부: 남성 전립선
+                      / 여성 자궁(복부검사방식)
+                    </p>
+                  </div>
+                </div>
+              </div>
+              <details class="exam-details">
+                <summary>검사 세부항목 자세히 보기</summary>
+                <div class="exam-detail-content">
+                  <p class="exam-detail-intro">
+                    대표 검사와 관련질환을 정리했습니다. 국가검진·암검진은
+                    본인의 공단 대상 항목에 따라 진행합니다.
+                  </p>
+                  <table class="exam-table">
+                    <caption>
+                      기본검사 · 혈액종합검사
+                    </caption>
+                    <colgroup>
+                      <col class="exam-category-col" />
+                      <col class="exam-item-col" />
+                      <col class="exam-condition-col" />
+                    </colgroup>
+                    <thead>
+                      <tr>
+                        <th scope="col">구분</th>
+                        <th scope="col">검사항목</th>
+                        <th scope="col">관련질환</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <th scope="row">기초검사</th>
+                        <td>신체계측 · 혈압 · 시력 · 청력</td>
+                        <td>비만 · 고혈압 등</td>
+                      </tr>
+                      <tr>
+                        <th scope="row">흉부촬영</th>
+                        <td>흉부 X-ray</td>
+                        <td>폐 · 기관지질환 등</td>
+                      </tr>
+                      <tr>
+                        <th scope="row">소변검사</th>
+                        <td>요단백 · 요당 등</td>
+                        <td>신장 · 요로질환, 당뇨병 등</td>
+                      </tr>
+                      <tr>
+                        <th scope="row">일반혈액</th>
+                        <td>혈색소 · 혈소판 등</td>
+                        <td>빈혈 · 혈액질환 등</td>
+                      </tr>
+                      <tr>
+                        <th scope="row">당뇨검사</th>
+                        <td>공복혈당 · 당화혈색소(HbA1c)</td>
+                        <td>당뇨병</td>
+                      </tr>
+                      <tr>
+                        <th scope="row">간 · 담도</th>
+                        <td>AST · ALT · γ-GTP 등</td>
+                        <td>간 · 담도질환 등</td>
+                      </tr>
+                      <tr>
+                        <th scope="row">신장기능</th>
+                        <td>BUN · Cr · BUN/Cr 비율 · GFR</td>
+                        <td>신장질환 등</td>
+                      </tr>
+                      <tr>
+                        <th scope="row">지질 · 심혈관</th>
+                        <td>총콜레스테롤 · 중성지방 · HDL · LDL · CK</td>
+                        <td>이상지질혈증 등</td>
+                      </tr>
+                      <tr>
+                        <th scope="row">췌장기능</th>
+                        <td>Amylase</td>
+                        <td>췌장염 등</td>
+                      </tr>
+                      <tr>
+                        <th scope="row">철 대사</th>
+                        <td>Fe · UIBC · TIBC · 철포화율 · Ferritin</td>
+                        <td>철결핍성 빈혈 · 철 대사 이상 등</td>
+                      </tr>
+                      <tr>
+                        <th scope="row">골 대사</th>
+                        <td>칼슘 · 인(P)</td>
+                        <td>골 · 부갑상선 관련 질환 등</td>
+                      </tr>
+                      <tr>
+                        <th scope="row">갑상선기능</th>
+                        <td>TSH</td>
+                        <td>갑상선 기능 이상</td>
+                      </tr>
+                      <tr>
+                        <th scope="row">통풍</th>
+                        <td>요산</td>
+                        <td>통풍</td>
+                      </tr>
+                      <tr>
+                        <th scope="row">염증</th>
+                        <td>류마티스인자(RF)</td>
+                        <td>류마티스관절염 등</td>
+                      </tr>
+                      <tr>
+                        <th scope="row">간염</th>
+                        <td>A · B · C형 간염 관련 항원 · 항체</td>
+                        <td>바이러스간염 등</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                  <table class="exam-table tumor-table">
+                    <caption>
+                      종양표지자검사 · 혈액종합검사에 포함
+                    </caption>
+                    <colgroup>
+                      <col class="exam-category-col" />
+                      <col class="exam-item-col" />
+                      <col class="exam-condition-col" />
+                    </colgroup>
+                    <thead>
+                      <tr>
+                        <th scope="col">구분</th>
+                        <th scope="col">검사항목</th>
+                        <th scope="col">관련질환</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <th scope="row">간 관련</th>
+                        <td>AFP</td>
+                        <td>간암 · 간경화 · 간염 등</td>
+                      </tr>
+                      <tr>
+                        <th scope="row">소화기 관련</th>
+                        <td>CEA</td>
+                        <td>대장 등 소화기계 종양 관련</td>
+                      </tr>
+                      <tr>
+                        <th scope="row">췌장 · 담도</th>
+                        <td>CA 19-9</td>
+                        <td>췌장 · 담낭 · 담도 종양 관련</td>
+                      </tr>
+                      <tr>
+                        <th scope="row">전립선(남)</th>
+                        <td>PSA</td>
+                        <td>전립선암 · 전립선비대증 등</td>
+                      </tr>
+                      <tr>
+                        <th scope="row">난소(여)</th>
+                        <td>CA125</td>
+                        <td>난소 종양 · 자궁내막 관련 질환 등</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                  <table class="exam-table">
+                    <caption>
+                      선택 초음파 · 상복부 / 갑상선 / 하복부 중 1부위
+                    </caption>
+                    <colgroup>
+                      <col class="exam-category-col" />
+                      <col class="exam-item-col" />
+                      <col class="exam-condition-col" />
+                    </colgroup>
+                    <thead>
+                      <tr>
+                        <th scope="col">구분</th>
+                        <th scope="col">검사항목</th>
+                        <th scope="col">관련질환</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <th scope="row">상복부</th>
+                        <td>간 · 담낭 · 췌장 · 비장 · 신장 초음파</td>
+                        <td>간 · 담낭 · 췌장 · 신장질환 등</td>
+                      </tr>
+                      <tr>
+                        <th scope="row">갑상선</th>
+                        <td>갑상선 초음파</td>
+                        <td>갑상선 결절 · 낭종 등</td>
+                      </tr>
+                      <tr>
+                        <th scope="row">하복부(남)</th>
+                        <td>전립선 초음파</td>
+                        <td>전립선비대증 등</td>
+                      </tr>
+                      <tr>
+                        <th scope="row">하복부(여)</th>
+                        <td>자궁 초음파(복부검사방식)</td>
+                        <td>자궁 관련 질환 등</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                  <p class="exam-detail-note">
+                    관련질환은 검사 결과를 이해하기 위한 참고정보입니다.
+                    종양표지자 수치만으로 암을 확진하거나 배제할 수 없으며,
+                    의료진의 종합적인 판단이 필요합니다.
+                  </p>
+                </div>
+              </details>
+              <a
+                class="button brand package-cta"
+                href="#booking"
+                data-booking-package="국가검진 플러스 정밀 15만원"
+                >정밀 패키지 상담하기 <span aria-hidden="true">→</span></a
+              >
+            </article>
+          </div>
+          <div class="package-notes">
+            <p>
+              대상: 국가건강검진 대상자(암검진 대상자 포함). 안내 금액은
+              국가검진과 함께 진행하는 비급여 추가 검사 비용입니다.
+            </p>
+            <p>
+              국가검진·암검진은 공단 대상 여부와 본인부담 기준에 따라
+              진행합니다. 모든 암검진이 포함되는 것은 아닙니다.
+            </p>
           </div>
         </div>
       </section>
@@ -1753,39 +2555,6 @@
         </div>
       </section>
 
-      <section
-        class="section discount-section"
-        id="additional-discount"
-        aria-labelledby="discount-title"
-      >
-        <div class="shell discount-wrap">
-          <div class="discount-copy">
-            <span class="eyebrow">SPECIAL EVENT · 국가검진 수검자 한정</span>
-            <h2 id="discount-title">
-              국가검진 받으시는 날,<br /><span style="line-height: 180%"
-                >프리미엄 추가검사 할인</span
-              >
-            </h2>
-            <div class="discount-price">
-              <del>19만원~</del><strong>10만원~</strong>
-            </div>
-            <p class="discount-note">
-              혈액종합검사, 종양표지자 검사, 초음파 검사추가 할인
-            </p>
-            <a
-              class="button brand"
-              href="2026plus.html"
-              style="margin-top: 1.5rem"
-              >이벤트 할인가 확인하기 <span aria-hidden="true">→</span></a
-            >
-          </div>
-          <div class="discount-visual">
-            <img
-              src="img/eq-ultrasound.webp"
-              alt="래피젠헬스케어 초음파 검사 모습" width="1500" height="1500" loading="lazy" decoding="async" />
-          </div>
-        </div>
-      </section>
 
       <section class="section" id="equipment" aria-labelledby="equipment-title">
         <div class="shell">
@@ -2091,6 +2860,14 @@
           menu.setAttribute("aria-expanded", "false");
           document.body.classList.remove("menu-open");
         });
+        document.querySelectorAll("[data-booking-package]").forEach((link) => {
+          link.addEventListener("click", (event) => {
+            event.preventDefault();
+            document.querySelector("#booking-package").value = link.dataset.bookingPackage;
+            document.querySelector("#booking").scrollIntoView({ block: "start" });
+            document.querySelector("#user-name").focus({ preventScroll: true });
+          });
+        });
         phone.addEventListener("input", () => {
           const d = phone.value.replace(/\D/g, "").slice(0, 11);
           phone.value =
@@ -2155,7 +2932,7 @@
                 body: JSON.stringify({
                   name,
                   phone: digits,
-                  package: "건강검진 상담",
+                  package: document.querySelector("#booking-package").value,
                   pageName: "danggn.html",
                   source: window.RapigenAttribution.get().source,
                   medium: window.RapigenAttribution.get().medium,

@@ -22,7 +22,7 @@
         if (name === 'healthcare-tour.html') {
             url.searchParams.set('v', '20261124');
         } else if (name === 'operating-hours.html' || name === 'national-hours.html') {
-            url.searchParams.set('v', '20261117-outpatient-hours');
+            url.searchParams.set('v', '20261224-hours');
         }
         const response = await fetch(url);
         if (!response.ok) throw new Error(`${name} 로드 실패: ${response.status}`);

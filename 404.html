@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <script src="/attribution.js?v=20261117-2"></script>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>페이지를 찾을 수 없습니다 | 래피젠헬스케어의원</title>
+    <!-- Served for any missing URL, so every path here must start with "/". -->
+    <link rel="icon" type="image/png" href="/img/favicon.png" />
+    <style>
+      * { box-sizing: border-box; }
+      body {
+        display: grid;
+        min-height: 100vh;
+        margin: 0;
+        padding: 40px 20px;
+        place-items: center;
+        color: #303030;
+        background: #fff;
+        font-family: Pretendard, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
+        text-align: center;
+        word-break: keep-all;
+      }
+      .brand { margin: 16px 0 40px; font-weight: 700; }
+      h1 { margin: 0 0 16px; font-size: clamp(26px, 5vw, 38px); line-height: 1.35; }
+      p { margin: 0; color: #686868; line-height: 1.7; }
+      .home {
+        display: inline-block;
+        margin: 32px 0 20px;
+        padding: 15px 32px;
+        border-radius: 12px;
+        color: #fff;
+        background: #c2410c;
+        font-weight: 700;
+        text-decoration: none;
+      }
+      .home:focus-visible { outline: 3px solid #303030; outline-offset: 3px; }
+      .tel { font-size: 14px; }
+      .tel a { color: inherit; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <img src="/img/favicon.png" alt="" width="48" height="48" />
+      <p class="brand">래피젠헬스케어의원</p>
+      <h1>페이지를 찾을 수 없습니다</h1>
+      <p>주소가 바뀌었거나 삭제된 페이지입니다.</p>
+      <p id="notice" hidden><span id="seconds">5</span>초 후 메인 페이지로 이동합니다.</p>
+      <a class="home" href="/">메인으로 이동</a>
+      <p class="tel">예약 문의 <a href="tel:1544-5189">1544-5189</a></p>
+    </main>
+    <script>
+      (() => {
+        const seconds = document.getElementById("seconds");
+        let left = 5;
+        document.getElementById("notice").hidden = false;
+        const timer = setInterval(() => {
+          left -= 1;
+          seconds.textContent = left;
+          if (left > 0) return;
+          clearInterval(timer);
+          // replace() keeps the missing URL out of the back-button history.
+          // The link href carries any UTM values kept by attribution.js.
+          location.replace(document.querySelector(".home").href);
+        }, 1000);
+      })();
+    </script>
+  </body>
+</html>

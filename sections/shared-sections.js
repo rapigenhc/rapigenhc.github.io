@@ -21,8 +21,12 @@
         const url = new URL(name, root);
         if (name === 'healthcare-tour.html') {
             url.searchParams.set('v', '20261124');
+        } else if (name === 'customer-reviews.html') {
+            url.searchParams.set('v', '20261225');
+        } else if (name === 'healthcare-injections.html' || name === 'family-injections.html') {
+            url.searchParams.set('v', '20261227');
         } else if (name === 'operating-hours.html' || name === 'national-hours.html') {
-            url.searchParams.set('v', '20261224-hours');
+            url.searchParams.set('v', '20261228-hours');
         }
         const response = await fetch(url);
         if (!response.ok) throw new Error(`${name} 로드 실패: ${response.status}`);

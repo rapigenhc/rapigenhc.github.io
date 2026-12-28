@@ -1,0 +1,22 @@
+.faq-section { padding-block: clamp(56px, 8vw, 96px); background: #fff; }
+.faq-section .faq-title { margin: 0 0 12px; color: #303030; font-size: clamp(28px, 4vw, 40px); font-weight: 850; line-height: 1.3; letter-spacing: -0.04em; }
+.faq-section .faq-intro { margin: 0 0 32px; color: #686868; font-size: 17px; line-height: 1.7; }
+.faq-list { border-top: 2px solid #303030; }
+.faq-item { padding: 26px 0; border-bottom: 1px solid #ddd; }
+.faq-item h3 { margin: 0 0 10px; color: #303030; font-size: 20px; font-weight: 800; line-height: 1.5; letter-spacing: -0.03em; }
+.faq-item p { margin: 0; color: #525252; font-size: 17px; line-height: 1.75; word-break: keep-all; }
+.faq-item p + p { margin-top: 8px; }
+.faq-item .faq-source { color: #686868; font-size: 15px; }
+.faq-item a { color: #b43d0c; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.faq-table-wrap { margin-block: 16px; overflow-x: auto; }
+.faq-table { width: 100%; border-collapse: collapse; color: #303030; font-size: 16px; line-height: 1.5; }
+.faq-table th, .faq-table td { padding: 12px 14px; border: 1px solid #ddd; text-align: left; vertical-align: top; }
+.faq-table thead th { background: #f5f5f5; font-weight: 800; }
+.faq-table tbody th { font-weight: 700; white-space: nowrap; }
+.faq-item a[href^="tel:"] { white-space: nowrap; }
+.guide-content .faq-section { padding-block: 32px; }
+@media (max-width: 480px) { .faq-table { font-size: 15px; } .faq-table th, .faq-table td { padding: 10px 8px; } }
+@media (max-width: 480px) { .faq-table tbody th { white-space: normal; } }
+.guide-details a { color: #b43d0c; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.guide-content .guide-section .faq-table-wrap { margin-top: 0; }
+.faq-table .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
